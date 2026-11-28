@@ -1,6 +1,6 @@
 @layer reset, base, components, utilities; /* Оголошення порядку каскадних шарів */
 
-/* Шар reset — скидання базових стилів браузера */
+/* Шар reset - скидання базових стилів браузера */
 @layer reset {
   *,
   *::before,
@@ -27,7 +27,7 @@
   }
 }
 
-/* Шар base — дизайн-токени з Figma, темна тема та базова типографіка */
+/* Шар base - дизайн-токени з Figma, темна тема та базова типографіка */
 @layer base {
   :root {
     color-scheme: light dark;
@@ -183,9 +183,9 @@
   }
 }
 
-/* Шар components — компоненти інтерфейсу (BEM) + компонування Flexbox */
+/* Шар components - компоненти інтерфейсу (BEM) + компонування Flexbox */
 @layer components {
-  /* 1. Шапка та головна навігація */
+  /* Шапка та головна навігація */
   .site-header {
     display: flex;
     flex-wrap: wrap;
@@ -244,7 +244,7 @@
     text-underline-offset: 0.35em;
   }
 
-  /* 2. Темний підвал сайту */
+  /* Темний підвал сайту */
   .site-footer {
     background-color: var(--color-dark);
     color: var(--color-on-dark-muted);
@@ -309,7 +309,7 @@
     color: var(--color-on-dark-muted);
   }
 
-  /* 3. Хлібні крихти та внутрішня навігація сторінки деталей */
+  /* Хлібні крихти та внутрішня навігація сторінки деталей */
   .breadcrumbs {
     margin-block-end: var(--space-m);
   }
@@ -369,7 +369,7 @@
     color: var(--color-on-primary);
   }
 
-  /* 4. Панель фільтрів каталогу та чипи */
+  /* Панель фільтрів каталогу та чипи */
   .catalog-filters {
     display: flex;
     flex-wrap: wrap;
@@ -483,7 +483,7 @@
     outline-offset: 2px;
   }
 
-  /* 5. Перелік карток та картка каталогу (Flexbox) */
+  /* Перелік карток та картка каталогу (Flexbox) */
   .events-list {
     display: flex;
     flex-wrap: wrap;
@@ -585,7 +585,7 @@
     margin-block-end: var(--space-m);
   }
 
-  /* Нижня частина картки (варіант 10: ціна, дата, статус), притиснута донизу */
+  /* Нижня частина картки (ціна, дата, статус), притиснута донизу */
   .event-card__footer {
     margin-block-start: auto;
     padding-block-start: var(--space-m);
@@ -642,7 +642,7 @@
     content: '× ';
   }
 
-  /* 6. Сторінка деталей: опис із фото + блок характеристик поруч */
+  /* Сторінка деталей: опис із фото + блок характеристик поруч */
   .event-overview {
     display: flex;
     flex-wrap: wrap;
@@ -734,7 +734,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* 7. Таблиці даних (Flexbox на самій таблиці) */
+  /* Таблиці даних (Flexbox на самій таблиці) */
   .table-wrap {
     overflow-x: auto;
     max-inline-size: 100%;
@@ -821,7 +821,7 @@
     color: var(--color-muted);
   }
 
-  /* 8. Форми */
+  /* Форми */
   .form {
     max-inline-size: 40rem;
   }
@@ -976,7 +976,7 @@
   }
 }
 
-/* Шар utilities — допоміжні класи */
+/* Шар utilities - допоміжні класи */
 @layer utilities {
   .visually-hidden {
     position: absolute;
