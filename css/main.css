@@ -734,7 +734,7 @@
     overflow-wrap: anywhere;
   }
 
-  /* Таблиці даних (Flexbox на самій таблиці) */
+  /* Таблиці даних (без Flexbox на самій таблиці) */
   .table-wrap {
     overflow-x: auto;
     max-inline-size: 100%;
