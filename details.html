@@ -278,91 +278,106 @@
           користувачам дізнатися більше.
         </p>
 
-        <form class="form" id="review-form" method="get">
-          <label class="form__label" for="user-name">Ім'я:</label>
-          <input
-            class="form__input"
-            type="text"
-            autocomplete="name"
-            id="user-name"
-            name="userName"
-            required
-            minlength="3"
-            maxlength="50"
-            placeholder="Наприклад, Іван Петренко"
-            aria-describedby="name-hint"
-          />
-          <p class="form__hint" id="name-hint">
-            Введіть своє ім'я (мінімум 3 символи, максимум 50).
-          </p>
+        <form class="form form--grid" id="review-form" method="get">
+          <div class="form__field">
+            <label class="form__label" for="user-name">Ім'я:</label>
+            <input
+              class="form__input"
+              type="text"
+              autocomplete="name"
+              id="user-name"
+              name="userName"
+              required
+              minlength="3"
+              maxlength="50"
+              placeholder="Наприклад, Іван Петренко"
+              aria-describedby="name-hint"
+            />
+            <p class="form__hint" id="name-hint">
+              Введіть своє ім'я (мінімум 3 символи, максимум 50).
+            </p>
+          </div>
 
-          <label class="form__label" for="user-email">Електронна пошта:</label>
-          <input
-            class="form__input"
-            type="email"
-            autocomplete="email"
-            id="user-email"
-            name="userEmail"
-            required
-            aria-describedby="email-hint"
-          />
-          <p class="form__hint" id="email-hint">
-            Введіть дійсну електронну адресу.
-          </p>
+          <div class="form__field">
+            <label class="form__label" for="user-email"
+              >Електронна пошта:</label
+            >
+            <input
+              class="form__input"
+              type="email"
+              autocomplete="email"
+              id="user-email"
+              name="userEmail"
+              required
+              aria-describedby="email-hint"
+            />
+            <p class="form__hint" id="email-hint">
+              Введіть дійсну електронну адресу.
+            </p>
+          </div>
 
-          <label class="form__label" for="user-phone">Телефон:</label>
-          <input
-            class="form__input"
-            type="tel"
-            autocomplete="tel"
-            id="user-phone"
-            name="userPhone"
-            pattern="^\+380\d{9}$"
-            placeholder="Наприклад, +380951472563"
-            aria-describedby="phone-hint"
-          />
-          <p class="form__hint" id="phone-hint">
-            Необов'язково. Формат: +380XXXXXXXXX.
-          </p>
+          <div class="form__field">
+            <label class="form__label" for="user-phone">Телефон:</label>
+            <input
+              class="form__input"
+              type="tel"
+              autocomplete="tel"
+              id="user-phone"
+              name="userPhone"
+              pattern="^\+380\d{9}$"
+              placeholder="Наприклад, +380951472563"
+              aria-describedby="phone-hint"
+            />
+            <p class="form__hint" id="phone-hint">
+              Необов'язково. Формат: +380XXXXXXXXX.
+            </p>
+          </div>
 
-          <label class="form__label" for="ticket-count"
-            >Кількість квитків:</label
-          >
-          <input
-            class="form__input"
-            type="number"
-            id="ticket-count"
-            name="ticketCount"
-            min="1"
-            max="10"
-            value="1"
-            required
-            aria-describedby="ticket-hint"
-          />
-          <p class="form__hint" id="ticket-hint">
-            Виберіть кількість квитків, які ви придбали.
-          </p>
+          <div class="form__field">
+            <label class="form__label" for="ticket-count"
+              >Кількість квитків:</label
+            >
+            <input
+              class="form__input"
+              type="number"
+              id="ticket-count"
+              name="ticketCount"
+              min="1"
+              max="10"
+              value="1"
+              required
+              aria-describedby="ticket-hint"
+            />
+            <p class="form__hint" id="ticket-hint">
+              Виберіть кількість квитків, які ви придбали.
+            </p>
+          </div>
 
-          <label class="form__label" for="hear-about"
-            >Звідки ви дізналися про подію:</label
-          >
-          <input
-            class="form__input"
-            type="text"
-            id="hear-about"
-            name="source"
-            list="source-list"
-            aria-describedby="source-hint"
-          />
-          <datalist class="form__datalist" id="source-list">
-            <option class="form__option" value="Соціальні мережі"></option>
-            <option class="form__option" value="Рекомендація друзів"></option>
-            <option class="form__option" value="Зовнішня реклама"></option>
-            <option class="form__option" value="Пошук в інтернеті"></option>
-          </datalist>
-          <p class="form__hint" id="source-hint">
-            Введіть або оберіть джерело інформації про подію.
-          </p>
+          <div class="form__field">
+            <label class="form__label" for="hear-about"
+              >Звідки ви дізналися про подію:</label
+            >
+            <input
+              class="form__input"
+              type="text"
+              id="hear-about"
+              name="source"
+              list="source-list"
+              aria-describedby="source-hint"
+            />
+            <datalist class="form__datalist" id="source-list">
+              <option class="form__option" value="Соціальні мережі"></option>
+              <option
+                class="form__option"
+                value="Рекомендація друзів"
+              ></option>
+              <option class="form__option" value="Зовнішня реклама"></option>
+              <option class="form__option" value="Пошук в інтернеті"></option>
+            </datalist>
+            <p class="form__hint" id="source-hint">
+              Введіть або оберіть джерело інформації про подію.
+            </p>
+          </div>
 
           <fieldset class="form__fieldset">
             <legend class="form__legend">Оцінка події:</legend>
@@ -416,36 +431,41 @@
             </div>
           </fieldset>
 
-          <label class="form__label" for="review-text"
-            >Відгук або коментар:</label
-          >
-          <textarea
-            class="form__textarea"
-            id="review-text"
-            name="review"
-            rows="4"
-            cols="50"
-            minlength="10"
-            maxlength="500"
-            placeholder="Напишіть свій відгук тут..."
-            required
-            aria-describedby="review-hint"
-          ></textarea>
-          <p class="form__hint" id="review-hint">
-            Ваш відгук (мінімум 10 символів, максимум 500) буде опубліковано
-            після перевірки.
-          </p>
-
-          <label class="form__label">
-            <input
-              class="form__checkbox"
-              type="checkbox"
-              name="consent"
-              value="yes"
+          <div class="form__field form__field--full">
+            <label class="form__label" for="review-text"
+              >Відгук або коментар:</label
+            >
+            <textarea
+              class="form__textarea"
+              id="review-text"
+              name="review"
+              rows="4"
+              cols="50"
+              minlength="10"
+              maxlength="500"
+              placeholder="Напишіть свій відгук тут..."
               required
-            />
-            Погоджуюсь з правилами публікації відгуків
-          </label>
+              aria-describedby="review-hint"
+            ></textarea>
+            <p class="form__hint" id="review-hint">
+              Ваш відгук (мінімум 10 символів, максимум 500) буде опубліковано
+              після перевірки.
+            </p>
+          </div>
+
+          <div class="form__field form__field--full">
+            <label class="form__label">
+              <input
+                class="form__checkbox"
+                type="checkbox"
+                name="consent"
+                value="yes"
+                required
+              />
+              Погоджуюсь з правилами публікації відгуків
+            </label>
+          </div>
+
           <div class="form__actions">
             <button class="button button--primary" type="submit">
               Надіслати
