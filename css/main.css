@@ -210,7 +210,7 @@
   .site-footer {
     grid-area: footer;
   }
-  
+
   /* Шапка та головна навігація */
   .site-header {
     display: flex;
@@ -511,16 +511,26 @@
 
   /* Перелік карток та картка каталогу (Flexbox) */
   .events-list {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     gap: var(--space-l);
     margin-block-start: var(--space-m);
+  }
+
+  .events-list__empty {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: var(--space-xl);
+    text-align: center;
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-card);
+    color: var(--color-muted);
   }
 
   .event-card {
     display: flex;
     flex-direction: column;
-    flex: 1 1 19rem;
     min-inline-size: 0;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-subtle);
@@ -564,7 +574,7 @@
   .event-card__image {
     display: block;
     inline-size: 100%;
-    max-block-size: 14rem;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     border-radius: var(--radius-sm);
     margin-block-end: var(--space-m);
