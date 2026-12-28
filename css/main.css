@@ -185,6 +185,32 @@
 
 /* Шар components - компоненти інтерфейсу (BEM) + компонування Flexbox */
 @layer components {
+
+  /* Каркас сторінки (CSS Grid з іменованими областями) */
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      'header'
+      'main'
+      'footer';
+    min-block-size: 100dvh;
+  }
+
+  .site-header {
+    grid-area: header;
+  }
+
+  main {
+    grid-area: main;
+    inline-size: 100%;
+  }
+
+  .site-footer {
+    grid-area: footer;
+  }
+  
   /* Шапка та головна навігація */
   .site-header {
     display: flex;
