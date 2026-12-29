@@ -1,4 +1,3 @@
-import './checks.js';
 import { createCatalogClickHandler } from './actions.js';
 import { renderCatalog } from './catalog.js';
 import {
@@ -57,6 +56,7 @@ const handleSearchInput = debounce(() => {
 
 filtersForm.addEventListener('input', (event) => {
   if (event.target.name === 'query') {
+    
     handleSearchInput();
   }
 });
