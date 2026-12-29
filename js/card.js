@@ -24,7 +24,13 @@ export function createCard(item, template) {
   card.querySelector('.event-card__category-value').textContent =
     formatCategory(item.category);
 
-  card.querySelector('.event-card__description').textContent = item.description;
+  const descriptionId = `description-${item.eventId}`;
+  const descriptionEl = card.querySelector('.event-card__description');
+  descriptionEl.id = descriptionId;
+  descriptionEl.textContent = item.description;
+
+  const toggleBtn = card.querySelector('[data-action="toggle-description"]');
+  toggleBtn.setAttribute('aria-controls', descriptionId);
   card.querySelector('.event-card__venue').textContent =
     `Місце проведення: ${item.location}`;
 

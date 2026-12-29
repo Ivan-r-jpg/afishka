@@ -52,6 +52,7 @@
           </li>
         </ul>
       </nav>
+      <p class="favorites-counter" aria-live="polite">У вибраному 0 подій</p>
     </header>
     <main id="main">
       <h1>Афіша подій України</h1>
@@ -156,7 +157,28 @@
               <strong>Категорія:</strong>
               <span class="event-card__category-value"></span>
             </p>
-            <p class="event-card__description"></p>
+            <div class="event-card__body">
+              <div class="event-card__actions">
+                <button
+                  class="event-card__action"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
+                <button
+                  class="event-card__action"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                  aria-controls=""
+                >
+                  Показати опис
+                </button>
+              </div>
+              <p class="event-card__description" id="" hidden></p>
+            </div>
             <p class="event-card__venue"></p>
             <div class="event-card__footer">
               <p class="event-card__price">
