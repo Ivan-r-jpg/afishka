@@ -17,6 +17,7 @@ const CATEGORY_LABELS = {
   lecture: 'Лекція',
   exhibition: 'Виставка',
   performance: 'Вистава',
+  workshop: 'Майстер-клас',
   other: 'Інше',
 };
 
