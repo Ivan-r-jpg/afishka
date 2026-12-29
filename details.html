@@ -5,14 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Детальна інформація про подію: Благoдійний концерт «Жадан і Собаки». Дата проведення, місце проведення, ціни квитків та інші деталі."
+      content="Детальна інформація про подію. Дата проведення, місце проведення, ціни квитків та інші деталі."
     />
     <link type="image/x-icon" sizes="32x32" rel="icon" href="favicon.ico" />
-    <title>Благoдійний концерт «Жадaн і Сoбаки» – Afishka</title>
+    <title>Деталі події – Afishka</title>
     <link rel="stylesheet" href="css/main.css" />
-    <!-- Додав для майбутньої стилізації (Поки що не використовується) -->
-    <script src="script.js" defer></script>
-    <!-- Додав для майбутньої функціональності (Поки що не використовується) -->
+    <script type="module" src="js/details-page.js"></script>
   </head>
 
   <body>
@@ -53,7 +51,7 @@
       </nav>
     </header>
     <main id="main">
-      <h1>Благодійний концерт «Жадан і Собаки»</h1>
+      <h1 id="event-title">Деталі події</h1>
       <div id="detail-navigation">
         <nav class="breadcrumbs" aria-label="Хлібні крихти">
           <ol class="breadcrumbs__list">
@@ -67,209 +65,62 @@
                 >Афіша подій</a
               >
             </li>
-            <li class="breadcrumbs__item" aria-current="page">
-              Благoдійний концерт «Жадан і Собаки»
+            <li
+              class="breadcrumbs__item"
+              id="breadcrumb-current"
+              aria-current="page"
+            >
+              Деталі події
             </li>
           </ol>
         </nav>
-        <h2>Навігація по деталях події:</h2>
-        <nav class="event-nav" aria-label="Навігація по деталях події">
-          <ul class="event-nav__list">
-            <li class="event-nav__item">
-              <a href="#event-description" title="Перейти до афіші подій"
-                >Опис події</a
-              >
-            </li>
-            <li class="event-nav__item">
-              <a
-                href="#event-details"
-                title="Перейти до детальної інформації про подію"
-                >Деталі події</a
-              >
-            </li>
-            <li class="event-nav__item">
-              <a href="#event-table" title="Перейти до розкладу події"
-                >Розклад події</a
-              >
-            </li>
-            <li class="event-nav__item">
-              <a
-                href="#review-heading"
-                title="Перейти до реєстрації та відгуків про подію"
-                >Реєстрація та відгуки</a
-              >
-            </li>
-          </ul>
-        </nav>
+        <div id="event-nav-block">
+          <h2>Навігація по деталях події:</h2>
+          <nav class="event-nav" aria-label="Навігація по деталях події">
+            <ul class="event-nav__list">
+              <li class="event-nav__item">
+                <a href="#event-description" title="Перейти до опису події"
+                  >Опис події</a
+                >
+              </li>
+              <li class="event-nav__item">
+                <a
+                  href="#event-details"
+                  title="Перейти до детальної інформації про подію"
+                  >Деталі події</a
+                >
+              </li>
+              <li class="event-nav__item">
+                <a href="#event-table" title="Перейти до розкладу події"
+                  >Розклад події</a
+                >
+              </li>
+              <li class="event-nav__item">
+                <a
+                  href="#review-heading"
+                  title="Перейти до реєстрації та відгуків про подію"
+                  >Реєстрація та відгуки</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
       </div>
-      <div class="event-overview">
-        <figure class="event-description__figure">
-            <picture class="event-description__picture">
-              <source
-                media="(max-width: 600px)"
-                srcset="images/event1-S.webp"
-                type="image/webp"
-              />
-              <source
-                media="(max-width: 900px)"
-                srcset="images/event1-M.webp"
-                type="image/webp"
-              />
-              <source srcset="images/event1-L.webp" type="image/webp" />
 
-              <source
-                media="(max-width: 600px)"
-                srcset="images/event1-S.png"
-                type="image/png"
-              />
-              <source
-                media="(max-width: 900px)"
-                srcset="images/event1-M.png"
-                type="image/png"
-              />
-              <img
-                fetchpriority="high"
-                src="images/event1-L.png"
-                alt="Юрба людей на концерті"
-                title="Демонстраційне фото з концерту"
-                width="1200"
-                height="800"
-              />
-            </picture>
-            <figcaption class="event-description__caption">
-              Фото з концерту «Жадан і Собаки»
-            </figcaption>
-          </figure>
-          <section class="event-details" id="event-details">
-          <h2 class="event-details__title">Детальна інформація про подію</h2>
+      <noscript>
+        <p class="events-list__empty">
+          Для перегляду деталей події увімкніть JavaScript у налаштуваннях
+          браузера.
+        </p>
+      </noscript>
 
-          <dl class="event-specs">
-            <div class="event-specs__item">
-              <dt class="event-specs__label">Категорія:</dt>
-              <dd class="event-specs__value">Концерт</dd>
-            </div>
-
-            <div class="event-specs__item">
-              <dt class="event-specs__label">Ціна квитка:</dt>
-              <dd class="event-specs__value">
-                <data value="500">500 грн</data>
-              </dd>
-            </div>
-
-            <div class="event-specs__item">
-              <dt class="event-specs__label">Дата проведення:</dt>
-              <dd class="event-specs__value">
-                <time datetime="2026-10-15">15 жовтня 2026 року</time>
-              </dd>
-            </div>
-
-            <div class="event-specs__item">
-              <dt class="event-specs__label">Місце проведення:</dt>
-              <dd class="event-specs__value">м. Київ, клуб Bel etage</dd>
-            </div>
-
-            <div class="event-specs__item">
-              <dt class="event-specs__label">Статус події:</dt>
-              <dd class="event-specs__value">
-                <data value="active">Активна (квитки у продажу)</data>
-              </dd>
-            </div>
-          </dl>
-        </section>
-        <section class="event-description" id="event-description">
-          
-          <h2 class="event-description__title">Опис події</h2>
-          <p class="event-description__text">
-            Запрошуємо на великий благодійний концерт гурту
-            <strong>«Жадан і Собаки»</strong> у київському клубі
-            <em>Bel etage</em>! Це буде незабутній вечір вибухового українського
-            ска-панку, гострої соціальної лірики та неймовірної енергетики, яка
-            об’єднує сотні сердець в унісон. Під час виступу музиканти
-            презентують композиції з нового альбому, над яким працювали останні
-            місяці, а також виконають давно улюблені хіти —
-            <cite>«Мальви»</cite>, <cite>«Натаха»</cite>,
-            <cite>«Автозак»</cite>, <cite>«Мадонна»</cite> та
-            <cite>«Ріка»</cite>. На глядачів чекає двогодинна програма
-            <em>наживо</em>, потужне духове звучання, щире спілкування із залом
-            та фірмовий харківський драйв, який, як зазначають організатори,
-            <q>не залишить байдужим жодного слухача</q>.
-          </p>
-          <p class="event-description__text">
-            Головна мета заходу — <strong>благодійна</strong>.
-            <mark>Сто відсотків прибутку з продажу квитків</mark>, а також
-            кошти, зібрані під час традиційного благодійного аукціону в перерві
-            між блоками програми, будуть передані на закупівлю
-            <abbr title="Безпілотні літальні апарати">БПЛА</abbr> (дронів),
-            засобів зв’язку та автомобілів для підрозділів
-            <abbr title="Збройні сили України">ЗСУ</abbr>. На аукціоні будуть
-            представлені унікальні лоти: книги Сергія Жадана з автографами,
-            вінілові платівки гурту та пам’ятні сувеніри від українських
-            військових.
-          </p>
-          <p class="event-description__text">
-            Відкриття дверей клубу о <time datetime="18:00">18:00</time>,
-            початок концертної програми о <time datetime="19:00">19:00</time>.
-            На локації працює гардероб, барна зона та
-            <mark>облаштоване укриття на випадок повітряної тривоги</mark>.
-            Приходьте, щоб відчути силу живої української музики, зарядитися
-            оптимізмом і зробити свій внесок у спільну справу!
-          </p>
-        </section>
-      </div>
-      <section class="event-program" id="event-table">
-        <h2 class="event-program__title">Програма вечора</h2>
-        <table class="event-table" aria-label="Розклад події">
-          <caption class="event-table__caption">
-            Розклад події
-          </caption>
-          <thead class="event-table__head">
-            <tr class="event-table__row">
-              <th class="event-table__header" scope="col">Час</th>
-              <th class="event-table__header" scope="col">Частина програми</th>
-              <th class="event-table__header" scope="col">Місце</th>
-            </tr>
-          </thead>
-          <tbody class="event-table__body">
-            <tr class="event-table__row">
-              <th class="event-table__data" scope="row">
-                <time datetime="18:00">18:00</time>
-              </th>
-              <td class="event-table__data">
-                Відкриття дверей клубу, реєстрація та розміщення гостей
-              </td>
-              <td class="event-table__data">Клуб Bel etage, фойє</td>
-            </tr>
-            <tr class="event-table__row">
-              <th class="event-table__data" scope="row">
-                <time datetime="19:00">19:00</time>
-              </th>
-              <td class="event-table__data">
-                Початок концертної програми, виступ гурту «Жадан і Собаки»
-              </td>
-              <td class="event-table__data">Клуб Bel etage, головна сцена</td>
-            </tr>
-            <tr class="event-table__row">
-              <th class="event-table__data" scope="row">
-                <time datetime="20:30">20:30</time>
-              </th>
-              <td class="event-table__data">
-                Благодійний аукціон у перерві між блоками програми
-              </td>
-              <td class="event-table__data">Клуб Bel etage, головна сцена</td>
-            </tr>
-            <tr class="event-table__row">
-              <th class="event-table__data" scope="row">
-                <time datetime="21:00">21:00</time>
-              </th>
-              <td class="event-table__data">
-                Продовження концертної програми та завершення заходу
-              </td>
-              <td class="event-table__data">Клуб Bel etage, головна сцена</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
-      <section class="event-reviews" aria-labelledby="review-heading">
+      <div id="event-details-root"></div>
+      
+      <section
+        class="event-reviews"
+        id="event-reviews-section"
+        aria-labelledby="review-heading"
+      >
         <h2 class="event-reviews__title" id="review-heading">
           Реєстрація та відгуки
         </h2>
