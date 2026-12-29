@@ -1,4 +1,3 @@
-import './checks.js';
 import { createCatalogClickHandler } from './actions.js';
 import { renderCatalog } from './catalog.js';
 import { EVENTS } from './data.js';
