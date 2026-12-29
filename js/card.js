@@ -4,8 +4,9 @@ import {
   formatDate,
   formatPrice,
 } from './format.js';
+import { createHighlightedText } from './highlight.js';
 
-export function createCard(item, template) {
+export function createCard(item, template, query = '') {
   const fragment = template.content.cloneNode(true);
   const card = fragment.querySelector('.event-card');
 
@@ -19,7 +20,7 @@ export function createCard(item, template) {
 
   const link = card.querySelector('.event-card__link');
   link.href = buildDetailsUrl(item.eventId);
-  link.textContent = item.title;
+  link.replaceChildren(...createHighlightedText(item.title, query));
 
   card.querySelector('.event-card__category-value').textContent =
     formatCategory(item.category);
