@@ -10,6 +10,9 @@ export const EVENTS = [
       'Презентація нового альбому та виконання головних хітів. Драйвова атмосфера та живий звук. Увесь прибуток від продажу квитків піде на підтримку ЗСУ.',
     ticketPrice: 500,
     eventDate: '2026-10-15',
+    startTime: '18:00',
+    endTime: '22:00',
+    availableSeats: 5,
     location: 'Київ, Bel etage',
     inStock: true,
     schedule: [
@@ -46,6 +49,9 @@ export const EVENTS = [
       'Огляд сучасних патернів проєктування, побудова надійного REST API та оптимізація взаємодії з базами даних. Ідеально підійде для студентів-розробників та джуніорів.',
     ticketPrice: 150,
     eventDate: '2026-10-20',
+    startTime: '14:00',
+    endTime: '17:00',
+    availableSeats: 40,
     location: 'Суми, Конгрес-центр СумДУ',
     inStock: true,
     schedule: [
@@ -77,6 +83,9 @@ export const EVENTS = [
       'Масштабна експозиція робіт молодих українських митців. На вас чекають сучасний живопис, незвичні скульптури та інтерактивні візуальні інсталяції.',
     ticketPrice: 200,
     eventDate: '2026-11-05',
+    startTime: '11:00',
+    endTime: '18:00',
+    availableSeats: 0,
     location: 'Львів, Палац Мистецтв',
     inStock: false,
     schedule: [
@@ -107,6 +116,9 @@ export const EVENTS = [
     description: 'Сучасне прочитання класичного твору з яскравою сценографією.',
     ticketPrice: 300,
     eventDate: '2026-11-12',
+    startTime: '17:30',
+    endTime: '21:00',
+    availableSeats: 25,
     location: 'Суми, Театр ім. Щепкіна',
     inStock: true,
     schedule: [
@@ -143,6 +155,9 @@ export const EVENTS = [
       'Найкращі коміки країни збираються на одній сцені, щоб подарувати вечір гострої комедії, життєвих історій та імпровізації з глядачами.',
     ticketPrice: 400,
     eventDate: '2026-10-25',
+    startTime: '18:30',
+    endTime: '22:00',
+    availableSeats: 18,
     location: 'Київ, Жовтневий палац',
     inStock: true,
     schedule: [
@@ -174,6 +189,9 @@ export const EVENTS = [
       'Практичне заняття для розробників. Навчимося створювати репозиторії, працювати з feature-гілками та вирішувати конфлікти при злитті коду.',
     ticketPrice: 0,
     eventDate: '2026-10-30',
+    startTime: '17:00',
+    endTime: '19:30',
+    availableSeats: 100,
     location: 'Онлайн (Zoom)',
     inStock: true,
     schedule: [
@@ -205,6 +223,9 @@ export const EVENTS = [
     description: 'Вечір симфонічної музики від провідних диригентів.',
     ticketPrice: 650,
     eventDate: '2026-02-14',
+    startTime: '18:00',
+    endTime: '21:00',
+    availableSeats: 12,
     location: 'Київ, Національна філармонія України',
     inStock: true,
     schedule: [
@@ -231,6 +252,9 @@ export const EVENTS = [
       'Глибоке практичне занурення у стандарти WCAG AA, роботу з програмами екранного доступу, правильне застосування атрибутів ARIA, побудову клавіатурної навігації без пасток фокусу та тестування інтерфейсів у DevTools. Учасники розберуть реальні кейси рефакторингу форм, модальних вікон і динамічних списків із живими областями, а також отримають чекліст для перевірки власних проєктів перед релізом.',
     ticketPrice: 250,
     eventDate: '2026-11-22',
+    startTime: '10:00',
+    endTime: '16:00',
+    availableSeats: 30,
     location: 'Харків, Unit.City / Онлайн',
     inStock: true,
     schedule: [
@@ -251,7 +275,6 @@ export const EVENTS = [
       },
     ],
   },
-
   {
     eventId: 9,
     eventCode: 'AF-1009',
@@ -263,6 +286,9 @@ export const EVENTS = [
       'Затишний вечір української акустичної музики просто неба. Живий звук, авторські пісні та тепла атмосфера.',
     ticketPrice: 300,
     eventDate: '2026-09-18',
+    startTime: '18:00',
+    endTime: '21:00',
+    availableSeats: 20,
     location: 'Полтава, Мистецький дворик',
     inStock: true,
     schedule: [
@@ -289,6 +315,9 @@ export const EVENTS = [
       'Добірка сучасного європейського короткометражного кіно мовою оригіналу з українськими субтитрами та обговоренням.',
     ticketPrice: 0,
     eventDate: '2026-09-25',
+    startTime: '19:30',
+    endTime: '22:00',
+    availableSeats: 50,
     location: 'Одеса, Зелений театр',
     inStock: true,
     schedule: [
@@ -315,6 +344,9 @@ export const EVENTS = [
       'Фестиваль локальної кухні, крафтових сирів, десертів і музичних сетів від українських ді-джеїв.',
     ticketPrice: 150,
     eventDate: '2026-10-03',
+    startTime: '12:00',
+    endTime: '18:00',
+    availableSeats: 80,
     location: 'Львів, Парк культури',
     inStock: true,
     schedule: [
@@ -341,6 +373,9 @@ export const EVENTS = [
       'Серія живих виступів українських електронних музикантів із візуальним супроводом та світловими інсталяціями.',
     ticketPrice: 400,
     eventDate: '2026-11-28',
+    startTime: '20:00',
+    endTime: '23:30',
+    availableSeats: 0,
     location: 'Дніпро, Культурний простір Module',
     inStock: false,
     schedule: [

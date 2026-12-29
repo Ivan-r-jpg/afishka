@@ -129,6 +129,19 @@
           користувачам дізнатися більше.
         </p>
 
+        <div
+          class="error-summary"
+          id="review-error-summary"
+          tabindex="-1"
+          hidden
+        ></div>
+        <p
+          class="form__success"
+          id="review-success"
+          aria-live="polite"
+          hidden
+        ></p>
+
         <form class="form form--grid" id="review-form" method="get">
           <div class="form__field">
             <label class="form__label" for="user-name">Ім'я:</label>
@@ -142,11 +155,12 @@
               minlength="3"
               maxlength="50"
               placeholder="Наприклад, Іван Петренко"
-              aria-describedby="name-hint"
+              aria-describedby="name-hint name-error"
             />
             <p class="form__hint" id="name-hint">
               Введіть своє ім'я (мінімум 3 символи, максимум 50).
             </p>
+            <p class="form__error" id="name-error"></p>
           </div>
 
           <div class="form__field">
@@ -160,11 +174,12 @@
               id="user-email"
               name="userEmail"
               required
-              aria-describedby="email-hint"
+              aria-describedby="email-hint email-error"
             />
             <p class="form__hint" id="email-hint">
               Введіть дійсну електронну адресу.
             </p>
+            <p class="form__error" id="email-error"></p>
           </div>
 
           <div class="form__field">
@@ -176,12 +191,14 @@
               id="user-phone"
               name="userPhone"
               pattern="^\+380\d{9}$"
+              data-pattern-message="Формат: +380 та 9 цифр (наприклад, +380951472563)"
               placeholder="Наприклад, +380951472563"
-              aria-describedby="phone-hint"
+              aria-describedby="phone-hint phone-error"
             />
             <p class="form__hint" id="phone-hint">
               Необов'язково. Формат: +380XXXXXXXXX.
             </p>
+            <p class="form__error" id="phone-error"></p>
           </div>
 
           <div class="form__field">
@@ -197,11 +214,12 @@
               max="10"
               value="1"
               required
-              aria-describedby="ticket-hint"
+              aria-describedby="ticket-hint ticket-error"
             />
             <p class="form__hint" id="ticket-hint">
-              Виберіть кількість квитків, які ви придбали.
+              Виберіть кількість квитків (від 1 до 10, не більше вільних місць).
             </p>
+            <p class="form__error" id="ticket-error"></p>
           </div>
 
           <div class="form__field">
@@ -214,7 +232,7 @@
               id="hear-about"
               name="source"
               list="source-list"
-              aria-describedby="source-hint"
+              aria-describedby="source-hint source-error"
             />
             <datalist class="form__datalist" id="source-list">
               <option class="form__option" value="Соціальні мережі"></option>
@@ -228,9 +246,14 @@
             <p class="form__hint" id="source-hint">
               Введіть або оберіть джерело інформації про подію.
             </p>
+            <p class="form__error" id="source-error"></p>
           </div>
 
-          <fieldset class="form__fieldset">
+          <fieldset
+            class="form__fieldset"
+            id="rating-group"
+            aria-describedby="rating-error"
+          >
             <legend class="form__legend">Оцінка події:</legend>
             <div class="form__radio-group">
               <label class="form__label"
@@ -280,6 +303,7 @@
                 5</label
               >
             </div>
+            <p class="form__error" id="rating-error"></p>
           </fieldset>
 
           <div class="form__field form__field--full">
@@ -296,25 +320,29 @@
               maxlength="500"
               placeholder="Напишіть свій відгук тут..."
               required
-              aria-describedby="review-hint"
+              aria-describedby="review-hint review-error"
             ></textarea>
             <p class="form__hint" id="review-hint">
               Ваш відгук (мінімум 10 символів, максимум 500) буде опубліковано
               після перевірки.
             </p>
+            <p class="form__error" id="review-error"></p>
           </div>
 
           <div class="form__field form__field--full">
-            <label class="form__label">
+            <label class="form__label" for="review-consent">
               <input
                 class="form__checkbox"
                 type="checkbox"
+                id="review-consent"
                 name="consent"
                 value="yes"
                 required
+                aria-describedby="consent-error"
               />
               Погоджуюсь з правилами публікації відгуків
             </label>
+            <p class="form__error" id="consent-error"></p>
           </div>
 
           <div class="form__actions">

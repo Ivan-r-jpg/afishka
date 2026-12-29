@@ -10,8 +10,7 @@
     <link type="image/x-icon" sizes="32x32" rel="icon" href="favicon.ico" />
     <title>Адміністративна панель – Afishka</title>
     <link rel="stylesheet" href="css/main.css" />
-    <script src="script.js" defer></script>
-    <!-- Додав для майбутньої функціональності (Поки що не використовується) -->
+    <script type="module" src="js/admin-page.js"></script>
   </head>
 
   <body>
@@ -88,115 +87,43 @@
                 <th class="event-table__header" scope="col">Дія</th>
               </tr>
             </thead>
-            <tbody class="event-table__body">
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Благoдійний концерт «Жадан і Собаки»
-                </th>
-                <td class="event-table__data">2026-10-15</td>
-                <td class="event-table__data">Київ, Bel etage</td>
-                <td class="event-table__data event-table__data--numeric">
-                  500 грн
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати «Жадан і Собаки»</a
-                    >
-                  </div>
-                </td>
-              </tr>
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Лекція: «Архітектура сучасних вебзастосунків»
-                </th>
-                <td class="event-table__data">2026-10-20</td>
-                <td class="event-table__data">Суми, Конгрес-центр СумДУ</td>
-                <td class="event-table__data event-table__data--numeric">
-                  150 грн
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати «Архітектура сучасних вебзастосунків»</a
-                    >
-                  </div>
-                </td>
-              </tr>
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Виставка: «Сенси та Форми»
-                </th>
-                <td class="event-table__data">2026-11-05</td>
-                <td class="event-table__data">Львів, Палац Мистецтв</td>
-                <td class="event-table__data event-table__data--numeric">
-                  200 грн
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати «Сенси та Форми»</a
-                    >
-                  </div>
-                </td>
-              </tr>
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Вистава «Конотопська відьма»
-                </th>
-                <td class="event-table__data">2026-11-12</td>
-                <td class="event-table__data">Суми, Театр ім. Щепкіна</td>
-                <td class="event-table__data event-table__data--numeric">
-                  300 грн
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати «Конотопська відьма»</a
-                    >
-                  </div>
-                </td>
-              </tr>
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Великий Стендап Концерт
-                </th>
-                <td class="event-table__data">2026-10-25</td>
-                <td class="event-table__data">Київ, Жовтневий палац</td>
-                <td class="event-table__data event-table__data--numeric">
-                  400 грн
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати Великий Стендап Концерт</a
-                    >
-                  </div>
-                </td>
-              </tr>
-              <tr class="event-table__row">
-                <th class="event-table__data" scope="row">
-                  Воркшоп: «Основи Git та GitHub»
-                </th>
-                <td class="event-table__data">2026-10-30</td>
-                <td class="event-table__data">Онлайн (Zoom)</td>
-                <td class="event-table__data event-table__data--numeric">
-                  Безкоштовно
-                </td>
-                <td class="event-table__data">
-                  <div class="event-table__actions">
-                    <a href="admin-edit.html" title="Редагувати подію"
-                      >Редагувати «Основи Git та GitHub»</a
-                    >
-                  </div>
-                </td>
-              </tr>
-            </tbody>
+            <tbody class="event-table__body" id="admin-events-body"></tbody>
           </table>
         </div>
+
+        <noscript>
+          <p class="events-list__empty">
+            Для відображення списку подій увімкніть JavaScript у налаштуваннях
+            браузера.
+          </p>
+        </noscript>
+
+        <template id="admin-event-row-template">
+          <tr class="event-table__row">
+            <th class="event-table__data event-table__title" scope="row"></th>
+            <td class="event-table__data event-table__date"></td>
+            <td class="event-table__data event-table__location"></td>
+            <td
+              class="event-table__data event-table__data--numeric event-table__price"
+            ></td>
+            <td class="event-table__data">
+              <div class="event-table__actions">
+                <a class="event-table__edit-link" href=""></a>
+              </div>
+            </td>
+          </tr>
+        </template>
       </section>
       <section class="event-add-section" aria-labelledby="add-event">
         <h2 id="add-event">Додати нову подію</h2>
+
+        <div
+          class="error-summary"
+          id="error-summary"
+          tabindex="-1"
+          hidden
+        ></div>
+
         <form class="form" id="event-form" method="get">
           <fieldset class="form__fieldset">
             <legend class="form__legend">Основні дані події</legend>
@@ -210,11 +137,13 @@
                 name="eventCode"
                 required
                 pattern="^AF-\d{4}$"
-                aria-describedby="code-hint"
+                data-pattern-message="Формат: AF- та 4 цифри (наприклад, AF-1024)"
+                aria-describedby="code-hint code-error"
               />
               <p class="form__hint" id="code-hint">
                 Формат: AF- та 4 цифри (наприклад, AF-1024)
               </p>
+              <p class="form__error" id="code-error"></p>
             </div>
 
             <div class="form__field">
@@ -227,11 +156,12 @@
                 required
                 minlength="5"
                 maxlength="100"
-                aria-describedby="title-hint"
+                aria-describedby="title-hint title-error"
               />
               <p class="form__hint" id="title-hint">
                 Введіть назву події (від 5 до 100 символів).
               </p>
+              <p class="form__error" id="title-error"></p>
             </div>
 
             <div class="form__field">
@@ -241,6 +171,7 @@
                 id="event-category"
                 name="category"
                 required
+                aria-describedby="category-error"
               >
                 <option class="form__option" disabled selected value="">
                   Оберіть категорію
@@ -249,8 +180,12 @@
                 <option class="form__option" value="lecture">Лекція</option>
                 <option class="form__option" value="performance">Вистава</option>
                 <option class="form__option" value="exhibition">Виставка</option>
+                <option class="form__option" value="workshop">
+                  Майстер-клас
+                </option>
                 <option class="form__option" value="other">Інше</option>
               </select>
+              <p class="form__error" id="category-error"></p>
             </div>
 
             <div class="form__field">
@@ -263,16 +198,17 @@
                 id="event-poster"
                 name="poster"
                 accept="image/png, image/jpeg, image/webp"
-                aria-describedby="poster-hint"
+                aria-describedby="poster-hint poster-error"
               />
               <p class="form__hint" id="poster-hint">
                 Необов'язково. Підтримувані формати: PNG, JPEG, WEBP.
               </p>
+              <p class="form__error" id="poster-error"></p>
             </div>
           </fieldset>
 
           <fieldset class="form__fieldset">
-            <legend class="form__legend">Опис і наявність</legend>
+            <legend class="form__legend">Опис, час і наявність</legend>
 
             <div class="form__field form__field--full">
               <label class="form__label" for="event-description"
@@ -286,12 +222,13 @@
                 name="description"
                 minlength="20"
                 maxlength="1000"
-                aria-describedby="description-hint"
+                aria-describedby="description-hint description-error"
               ></textarea>
               <p class="form__hint" id="description-hint">
-                Необов'язково. Введіть детальний опис події (мінімум 20 символів,
-                максимум 1000 символів).
+                Необов'язково. Введіть детальний опис події (від 20 до 1000
+                символів).
               </p>
+              <p class="form__error" id="description-error"></p>
             </div>
 
             <div class="form__field">
@@ -305,29 +242,85 @@
                 min="0"
                 max="10000"
                 step="0.01"
-                aria-describedby="price-hint"
+                aria-describedby="price-hint price-error"
               />
               <p class="form__hint" id="price-hint">
-                Введіть ціну квитка (від 0 до 10000 грн, з кроком 0.01).
+                Від 0 до 10 000 грн, з кроком 0.01.
               </p>
+              <p class="form__error" id="price-error"></p>
             </div>
 
             <div class="form__field">
-              <label class="form__label" for="event-date">Дата проведення:</label>
+              <label class="form__label" for="event-seats"
+                >Вільні місця:</label
+              >
               <input
                 class="form__input"
-                type="datetime-local"
+                type="number"
+                id="event-seats"
+                name="availableSeats"
+                min="0"
+                max="10000"
+                step="1"
+                aria-describedby="seats-hint seats-error"
+              />
+              <p class="form__hint" id="seats-hint">
+                Необов'язково. Ціле число від 0 до 10 000.
+              </p>
+              <p class="form__error" id="seats-error"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-date"
+                >Дата проведення:</label
+              >
+              <input
+                class="form__input"
+                type="date"
                 id="event-date"
                 name="eventDate"
                 required
-                min="2026-01-01T00:00"
-                max="2027-12-31T23:59"
-                aria-describedby="date-hint"
+                min="2026-01-01"
+                max="2027-12-31"
+                aria-describedby="date-hint date-error"
               />
               <p class="form__hint" id="date-hint">
-                Введіть дату та час проведення події (від 2026-01-01 до
-                2027-12-31).
+                Дата події має бути в майбутньому.
               </p>
+              <p class="form__error" id="date-error"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-start-time"
+                >Час початку:</label
+              >
+              <input
+                class="form__input"
+                type="time"
+                id="event-start-time"
+                name="startTime"
+                required
+                aria-describedby="start-time-error"
+              />
+              <p class="form__error" id="start-time-error"></p>
+            </div>
+
+            <div class="form__field">
+              <label class="form__label" for="event-end-time"
+                >Час завершення:</label
+              >
+              <input
+                class="form__input"
+                type="time"
+                id="event-end-time"
+                name="endTime"
+                required
+                aria-describedby="end-time-hint end-time-error"
+              />
+              <p class="form__hint" id="end-time-hint">
+                Має бути пізніше часу початку.
+              </p>
+              <p class="form__error" id="end-time-error"></p>
             </div>
 
             <div class="form__field">
@@ -342,12 +335,12 @@
                 required
                 minlength="5"
                 maxlength="120"
-                aria-describedby="location-hint"
+                aria-describedby="location-hint location-error"
               />
               <p class="form__hint" id="location-hint">
-                Введіть місце проведення події (мінімум 5 символів, максимум 120
-                символів).
+                Від 5 до 120 символів.
               </p>
+              <p class="form__error" id="location-error"></p>
             </div>
 
             <div class="form__field form__field--full">
@@ -373,10 +366,12 @@
                   name="agreement"
                   value="yes"
                   required
+                  aria-describedby="agreement-error"
                 />
                 Погоджуюсь з умовами публікації події та підтверджую, що надана
                 інформація є достовірною
               </label>
+              <p class="form__error" id="agreement-error"></p>
             </div>
           </fieldset>
 
@@ -387,6 +382,63 @@
             </button>
           </div>
         </form>
+
+        <section
+          class="preview-section"
+          id="preview-section"
+          aria-labelledby="preview-heading"
+          hidden
+        >
+          <h3 id="preview-heading">Попередній перегляд створеної події</h3>
+          <div class="preview-section__card" id="preview-card"></div>
+          <h4>Об'єкт моделі (JSON)</h4>
+          <pre class="preview-json" id="preview-json"></pre>
+        </section>
+
+        <template id="event-card-template">
+          <article class="event-card">
+            <img class="event-card__image" src="" alt="" loading="lazy" />
+            <h3 class="event-card__title">
+              <a class="event-card__link" href=""></a>
+            </h3>
+            <p class="event-card__category">
+              <strong>Категорія:</strong>
+              <span class="event-card__category-value"></span>
+            </p>
+            <div class="event-card__body">
+              <div class="event-card__actions">
+                <button
+                  class="event-card__action"
+                  type="button"
+                  data-action="favorite"
+                  aria-pressed="false"
+                >
+                  У вибране
+                </button>
+                <button
+                  class="event-card__action"
+                  type="button"
+                  data-action="toggle-description"
+                  aria-expanded="false"
+                  aria-controls=""
+                >
+                  Показати опис
+                </button>
+              </div>
+              <p class="event-card__description" id="" hidden></p>
+            </div>
+            <p class="event-card__venue"></p>
+            <div class="event-card__footer">
+              <p class="event-card__price">
+                Ціна: <data class="event-card__price-value" value=""></data>
+              </p>
+              <p class="event-card__date">
+                Дата: <time class="event-card__date-value" datetime=""></time>
+              </p>
+              <p class="event-card__status" data-status=""></p>
+            </div>
+          </article>
+        </template>
       </section>
     </main>
     <footer class="site-footer">

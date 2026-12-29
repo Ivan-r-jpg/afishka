@@ -1187,6 +1187,95 @@
   .events-list__empty p {
     margin: 0;
   }
+
+  /* Повідомлення про помилки, зведення та попередній перегляд */
+  .form__error {
+    margin-block: var(--space-xs) 0;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-error);
+  }
+
+  .form__error:empty {
+    display: none;
+  }
+
+  .form__error::before {
+    content: '! ';
+    font-weight: 800;
+  }
+
+  .form__input[aria-invalid='true'],
+  .form__select[aria-invalid='true'],
+  .form__textarea[aria-invalid='true'] {
+    border-color: var(--color-error);
+    border-width: 2px;
+    border-inline-start-width: 5px;
+  }
+
+  .form__fieldset[aria-invalid='true'] {
+    border-color: var(--color-error);
+    border-width: 2px;
+  }
+
+  .error-summary {
+    max-inline-size: 52rem;
+    margin-block-end: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    background-color: var(--color-surface);
+    border: 2px solid var(--color-error);
+    border-inline-start-width: 6px;
+    border-radius: var(--radius-card);
+  }
+
+  .error-summary__title {
+    margin-block: 0 var(--space-s);
+    font-size: 1.05rem;
+    color: var(--color-error);
+  }
+
+  .error-summary__list {
+    margin: 0;
+    padding-inline-start: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  .error-summary__list a {
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  .form__success {
+    max-inline-size: 52rem;
+    padding: var(--space-m) var(--space-l);
+    background-color: var(--color-success-bg);
+    color: var(--color-success-text);
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+  }
+
+  .preview-section {
+    margin-block-start: var(--space-xl);
+    padding-block-start: var(--space-l);
+    border-block-start: 1px solid var(--color-border-subtle);
+  }
+
+  .preview-section__card {
+    max-inline-size: 24rem;
+    margin-block-end: var(--space-l);
+  }
+
+  .preview-json {
+    max-inline-size: 52rem;
+    padding: var(--space-m);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
 }
 
 /* Шар utilities - допоміжні класи */
