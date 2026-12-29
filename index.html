@@ -56,89 +56,127 @@
     </header>
     <main id="main">
       <h1>Афіша подій України</h1>
-      <div class="catalog-filters">
-        <search
-          class="header-search"
-          id="header-search"
-          aria-label="Пошук подій"
-        >
-          <form class="form" id="search-form">
+      <search aria-label="Пошук та фільтрація подій">
+        <form class="catalog-filters" id="filters-form">
+          <div class="catalog-filters__search">
             <label class="form__label" for="search-input">Пошук подій:</label>
-            <input
-              class="form__input"
-              type="search"
-              placeholder="Пошук подій"
-              id="search-input"
-              name="search"
-            />
-            <button class="button button--primary" type="submit">Пошук</button>
-          </form>
-        </search>
-        <fieldset class="chips">
-          <legend class="chips__legend">Тип події</legend>
-          <div class="chips__list">
-            <label class="chip">
+            <div class="catalog-filters__search-row">
               <input
-                class="chip__input"
-                type="radio"
-                name="category"
-                value="all"
-                checked
+                class="form__input"
+                type="search"
+                placeholder="Назва події або місто..."
+                id="search-input"
+                name="query"
               />
-              Всі події
-            </label>
-            <label class="chip">
-              <input
-                class="chip__input"
-                type="radio"
-                name="category"
-                value="concert"
-              />
-              Концерти
-            </label>
-            <label class="chip">
-              <input
-                class="chip__input"
-                type="radio"
-                name="category"
-                value="lecture"
-              />
-              Лекції
-            </label>
-            <label class="chip">
-              <input
-                class="chip__input"
-                type="radio"
-                name="category"
-                value="performance"
-              />
-              Вистави
-            </label>
-            <label class="chip">
-              <input
-                class="chip__input"
-                type="radio"
-                name="category"
-                value="other"
-              />
-              Інше
-            </label>
+              <button class="button button--primary" type="submit">Пошук</button>
+              <button class="button button--secondary" type="reset">
+                Скинути
+              </button>
+            </div>
           </div>
-        </fieldset>
-        <div class="catalog-filters__sort">
-          <label class="form__label" for="sorting-select">Сортувати за:</label>
-          <select class="form__select" id="sorting-select" name="sorting">
-            <option class="form__option" selected disabled value="">
-              Оберіть параметр
-            </option>
-            <option class="form__option" value="name">За назвою</option>
-            <option class="form__option" value="price">За ціною</option>
-            <option class="form__option" value="date">За датою</option>
-          </select>
-        </div>
-      </div>
+
+          <div class="catalog-filters__sort">
+            <label class="form__label" for="sorting-select"
+              >Сортувати за:</label
+            >
+            <select class="form__select" id="sorting-select" name="sort">
+              <option class="form__option" value="title-asc" selected>
+                За назвою (А–Я)
+              </option>
+              <option class="form__option" value="date-asc">
+                За датою (від найближчих)
+              </option>
+              <option class="form__option" value="date-desc">
+                За датою (від найпізніших)
+              </option>
+              <option class="form__option" value="price-asc">
+                За ціною (від дешевших)
+              </option>
+              <option class="form__option" value="price-desc">
+                За ціною (від дорожчих)
+              </option>
+            </select>
+          </div>
+
+          <fieldset class="chips">
+            <legend class="chips__legend">Тип події</legend>
+            <div class="chips__list">
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="all"
+                  checked
+                />
+                Всі події
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="concert"
+                />
+                Концерти
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="lecture"
+                />
+                Лекції
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="exhibition"
+                />
+                Виставки
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="performance"
+                />
+                Вистави
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="workshop"
+                />
+                Майстер-класи
+              </label>
+              <label class="chip">
+                <input
+                  class="chip__input"
+                  type="radio"
+                  name="category"
+                  value="other"
+                />
+                Інше
+              </label>
+            </div>
+          </fieldset>
+        </form>
+      </search>
       <section id="events-container">
         <h2>Популярні події на сьогодні:</h2>
+        <p class="results-count" id="results-count" aria-live="polite"></p>
+        <dl
+          class="stats-panel"
+          id="stats-panel"
+          aria-label="Статистика відібраних подій"
+        ></dl>
         <noscript>
           <p class="events-list__empty">
             Для відображення каталогу подій увімкніть JavaScript у налаштуваннях
