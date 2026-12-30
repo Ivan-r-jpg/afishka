@@ -1,181 +1,136 @@
 import { formatCategory, formatDate, formatPrice } from './format.js';
-
 function createSpecItem(label, valueNode) {
-  const item = document.createElement('div');
-  item.className = 'event-specs__item';
-
-  const dt = document.createElement('dt');
-  dt.className = 'event-specs__label';
-  dt.textContent = label;
-
-  const dd = document.createElement('dd');
-  dd.className = 'event-specs__value';
-  if (typeof valueNode === 'string') {
-    dd.textContent = valueNode;
-  } else {
-    dd.append(valueNode);
-  }
-
-  item.append(dt, dd);
-  return item;
+    const item = document.createElement('div');
+    item.className = 'event-specs__item';
+    const dt = document.createElement('dt');
+    dt.className = 'event-specs__label';
+    dt.textContent = label;
+    const dd = document.createElement('dd');
+    dd.className = 'event-specs__value';
+    if (typeof valueNode === 'string') {
+        dd.textContent = valueNode;
+    }
+    else {
+        dd.append(valueNode);
+    }
+    item.append(dt, dd);
+    return item;
 }
-
 function createScheduleTable(schedule) {
-  const section = document.createElement('section');
-  section.className = 'event-program';
-  section.id = 'event-table';
-
-  const heading = document.createElement('h2');
-  heading.className = 'event-program__title';
-  heading.textContent = 'Програма заходу';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'table-wrap';
-
-  const table = document.createElement('table');
-  table.className = 'event-table';
-  table.setAttribute('aria-label', 'Розклад події');
-
-  const caption = document.createElement('caption');
-  caption.className = 'event-table__caption';
-  caption.textContent = 'Розклад події';
-
-  const thead = document.createElement('thead');
-  thead.className = 'event-table__head';
-  const headRow = document.createElement('tr');
-  headRow.className = 'event-table__row';
-
-  for (const colTitle of ['Час', 'Частина програми', 'Місце']) {
-    const th = document.createElement('th');
-    th.className = 'event-table__header';
-    th.scope = 'col';
-    th.textContent = colTitle;
-    headRow.append(th);
-  }
-  thead.append(headRow);
-
-  const tbody = document.createElement('tbody');
-  tbody.className = 'event-table__body';
-
-  for (const entry of schedule) {
-    const row = document.createElement('tr');
-    row.className = 'event-table__row';
-
-    const timeCell = document.createElement('th');
-    timeCell.className = 'event-table__data';
-    timeCell.scope = 'row';
-    const timeEl = document.createElement('time');
-    timeEl.dateTime = entry.time;
-    timeEl.textContent = entry.time;
-    timeCell.append(timeEl);
-
-    const partCell = document.createElement('td');
-    partCell.className = 'event-table__data';
-    partCell.textContent = entry.part;
-
-    const placeCell = document.createElement('td');
-    placeCell.className = 'event-table__data';
-    placeCell.textContent = entry.place;
-
-    row.append(timeCell, partCell, placeCell);
-    tbody.append(row);
-  }
-
-  table.append(caption, thead, tbody);
-  wrap.append(table);
-  section.append(heading, wrap);
-  return section;
+    const section = document.createElement('section');
+    section.className = 'event-program';
+    section.id = 'event-table';
+    const heading = document.createElement('h2');
+    heading.className = 'event-program__title';
+    heading.textContent = 'Програма заходу';
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    const table = document.createElement('table');
+    table.className = 'event-table';
+    table.setAttribute('aria-label', 'Розклад події');
+    const caption = document.createElement('caption');
+    caption.className = 'event-table__caption';
+    caption.textContent = 'Розклад події';
+    const thead = document.createElement('thead');
+    thead.className = 'event-table__head';
+    const headRow = document.createElement('tr');
+    headRow.className = 'event-table__row';
+    for (const colTitle of ['Час', 'Частина програми', 'Місце']) {
+        const th = document.createElement('th');
+        th.className = 'event-table__header';
+        th.scope = 'col';
+        th.textContent = colTitle;
+        headRow.append(th);
+    }
+    thead.append(headRow);
+    const tbody = document.createElement('tbody');
+    tbody.className = 'event-table__body';
+    for (const entry of schedule) {
+        const row = document.createElement('tr');
+        row.className = 'event-table__row';
+        const timeCell = document.createElement('th');
+        timeCell.className = 'event-table__data';
+        timeCell.scope = 'row';
+        const timeEl = document.createElement('time');
+        timeEl.dateTime = entry.time;
+        timeEl.textContent = entry.time;
+        timeCell.append(timeEl);
+        const partCell = document.createElement('td');
+        partCell.className = 'event-table__data';
+        partCell.textContent = entry.part;
+        const placeCell = document.createElement('td');
+        placeCell.className = 'event-table__data';
+        placeCell.textContent = entry.place;
+        row.append(timeCell, partCell, placeCell);
+        tbody.append(row);
+    }
+    table.append(caption, thead, tbody);
+    wrap.append(table);
+    section.append(heading, wrap);
+    return section;
 }
-
 export function renderEventDetails(item, container) {
-  const overview = document.createElement('div');
-  overview.className = 'event-overview';
-
-  const figure = document.createElement('figure');
-  figure.className = 'event-description__figure';
-
-  const img = document.createElement('img');
-  img.src = item.poster;
-  img.alt = item.imageAlt;
-  img.title = item.title;
-  img.width = 1200;
-  img.height = 800;
-
-  const figcaption = document.createElement('figcaption');
-  figcaption.className = 'event-description__caption';
-  figcaption.textContent = item.title;
-
-  figure.append(img, figcaption);
-
-  const detailsSection = document.createElement('section');
-  detailsSection.className = 'event-details';
-  detailsSection.id = 'event-details';
-
-  const detailsTitle = document.createElement('h2');
-  detailsTitle.className = 'event-details__title';
-  detailsTitle.textContent = 'Детальна інформація про подію';
-
-  const specsList = document.createElement('dl');
-  specsList.className = 'event-specs';
-
-  const priceData = document.createElement('data');
-  priceData.value = String(item.ticketPrice);
-  priceData.textContent = formatPrice(item.ticketPrice);
-
-  const dateTime = document.createElement('time');
-  dateTime.dateTime = item.eventDate;
-  dateTime.textContent = formatDate(item.eventDate);
-
-  const statusData = document.createElement('data');
-  statusData.value = item.inStock ? 'available' : 'sold-out';
-  statusData.textContent = item.inStock
-    ? 'Активна (квитки у продажу)'
-    : 'Квитки розпродано';
-
-  specsList.append(
-    createSpecItem('Артикул:', item.eventCode),
-    createSpecItem('Категорія:', formatCategory(item.category)),
-    createSpecItem('Ціна квитка:', priceData),
-    createSpecItem('Дата проведення:', dateTime),
-    createSpecItem('Місце проведення:', item.location),
-    createSpecItem('Статус події:', statusData),
-  );
-
-  detailsSection.append(detailsTitle, specsList);
-
-  const descriptionSection = document.createElement('section');
-  descriptionSection.className = 'event-description';
-  descriptionSection.id = 'event-description';
-
-  const descTitle = document.createElement('h2');
-  descTitle.className = 'event-description__title';
-  descTitle.textContent = 'Опис події';
-
-  const descText = document.createElement('p');
-  descText.className = 'event-description__text';
-  descText.textContent = item.description;
-
-  descriptionSection.append(descTitle, descText);
-  overview.append(figure, detailsSection, descriptionSection);
-
-  const programSection = createScheduleTable(item.schedule);
-  container.replaceChildren(overview, programSection);
+    const overview = document.createElement('div');
+    overview.className = 'event-overview';
+    const figure = document.createElement('figure');
+    figure.className = 'event-description__figure';
+    const img = document.createElement('img');
+    img.src = item.poster;
+    img.alt = item.imageAlt;
+    img.title = item.title;
+    img.width = 1200;
+    img.height = 800;
+    const figcaption = document.createElement('figcaption');
+    figcaption.className = 'event-description__caption';
+    figcaption.textContent = item.title;
+    figure.append(img, figcaption);
+    const detailsSection = document.createElement('section');
+    detailsSection.className = 'event-details';
+    detailsSection.id = 'event-details';
+    const detailsTitle = document.createElement('h2');
+    detailsTitle.className = 'event-details__title';
+    detailsTitle.textContent = 'Детальна інформація про подію';
+    const specsList = document.createElement('dl');
+    specsList.className = 'event-specs';
+    const priceData = document.createElement('data');
+    priceData.value = String(item.ticketPrice);
+    priceData.textContent = formatPrice(item.ticketPrice);
+    const dateTime = document.createElement('time');
+    dateTime.dateTime = item.eventDate;
+    dateTime.textContent = formatDate(item.eventDate);
+    const statusData = document.createElement('data');
+    statusData.value = item.inStock ? 'available' : 'sold-out';
+    statusData.textContent = item.inStock
+        ? 'Активна (квитки у продажу)'
+        : 'Квитки розпродано';
+    specsList.append(createSpecItem('Артикул:', item.eventCode), createSpecItem('Категорія:', formatCategory(item.category)), createSpecItem('Ціна квитка:', priceData), createSpecItem('Дата проведення:', dateTime), createSpecItem('Місце проведення:', item.location), createSpecItem('Статус події:', statusData));
+    detailsSection.append(detailsTitle, specsList);
+    const descriptionSection = document.createElement('section');
+    descriptionSection.className = 'event-description';
+    descriptionSection.id = 'event-description';
+    const descTitle = document.createElement('h2');
+    descTitle.className = 'event-description__title';
+    descTitle.textContent = 'Опис події';
+    const descText = document.createElement('p');
+    descText.className = 'event-description__text';
+    descText.textContent = item.description;
+    descriptionSection.append(descTitle, descText);
+    overview.append(figure, detailsSection, descriptionSection);
+    const programSection = createScheduleTable(item.schedule);
+    container.replaceChildren(overview, programSection);
 }
-
 export function renderNotFound(container, requestedId) {
-  const box = document.createElement('section');
-  box.className = 'events-list__empty';
-
-  const text = document.createElement('p');
-  text.textContent = requestedId
-    ? `Подію з ідентифікатором «${requestedId}» не знайдено.`
-    : 'Не вказано ідентифікатор події.';
-
-  const link = document.createElement('a');
-  link.className = 'button button--primary';
-  link.href = 'index.html';
-  link.textContent = 'Повернутися до каталогу';
-
-  box.append(text, link);
-  container.replaceChildren(box);
+    const box = document.createElement('section');
+    box.className = 'events-list__empty';
+    const text = document.createElement('p');
+    text.textContent = requestedId
+        ? `Подію з ідентифікатором «${requestedId}» не знайдено.`
+        : 'Не вказано ідентифікатор події.';
+    const link = document.createElement('a');
+    link.className = 'button button--primary';
+    link.href = 'index.html';
+    link.textContent = 'Повернутися до каталогу';
+    box.append(text, link);
+    container.replaceChildren(box);
 }
+//# sourceMappingURL=details.js.map
