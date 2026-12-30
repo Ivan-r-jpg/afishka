@@ -1024,13 +1024,6 @@
     border-inline-start-width: 5px;
   }
 
-  .form__input:user-invalid + .form__hint::before,
-  .form__textarea:user-invalid + .form__hint::before {
-    content: '! ';
-    color: var(--color-error);
-    font-weight: 800;
-  }
-
   .form__hint {
     font-size: 0.85rem;
     color: var(--color-muted);
