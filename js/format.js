@@ -9,14 +9,6 @@ const dateFormatter = new Intl.DateTimeFormat('uk-UA', {
     timeZone: 'UTC',
 });
 const pluralRules = new Intl.PluralRules('uk-UA');
-const CATEGORY_LABELS = {
-    concert: 'Концерт',
-    lecture: 'Лекція',
-    exhibition: 'Виставка',
-    performance: 'Вистава',
-    workshop: 'Майстер-клас',
-    other: 'Інше',
-};
 export const EVENT_COUNT_FORMS = {
     one: 'подія',
     few: 'події',
@@ -29,14 +21,51 @@ export function formatPrice(price) {
     }
     return priceFormatter.format(price);
 }
+export function formatAdmission(admission) {
+    switch (admission.admission) {
+        case 'free':
+            return 'Безкоштовно';
+        case 'paid':
+            return formatPrice(admission.price);
+        default: {
+            const exhaustive = admission;
+            return exhaustive;
+        }
+    }
+}
 export function formatDate(isoDate) {
     return dateFormatter.format(new Date(isoDate));
 }
 export function pluralize(count, forms) {
-    return forms[pluralRules.select(count)];
+    const rule = pluralRules.select(count);
+    switch (rule) {
+        case 'one':
+        case 'few':
+        case 'many':
+            return forms[rule];
+        default:
+            return forms.other;
+    }
 }
 export function formatCategory(category) {
-    return CATEGORY_LABELS[category] ?? category;
+    switch (category) {
+        case 'concert':
+            return 'Концерт';
+        case 'lecture':
+            return 'Лекція';
+        case 'exhibition':
+            return 'Виставка';
+        case 'performance':
+            return 'Вистава';
+        case 'workshop':
+            return 'Майстер-клас';
+        case 'other':
+            return 'Інше';
+        default: {
+            const exhaustive = category;
+            return exhaustive;
+        }
+    }
 }
 export function buildDetailsUrl(id, baseUrl = window.location.href) {
     const url = new URL('details.html', baseUrl);

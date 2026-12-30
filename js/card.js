@@ -1,4 +1,4 @@
-import { buildDetailsUrl, formatCategory, formatDate, formatPrice, } from './format.js';
+import { buildDetailsUrl, formatAdmission, formatCategory, formatDate, } from './format.js';
 import { createHighlightedText } from './highlight.js';
 export function createCard(item, template, query = '') {
     const fragment = template.content.cloneNode(true);
@@ -25,7 +25,7 @@ export function createCard(item, template, query = '') {
     const priceValue = item.admission.admission === 'free' ? 0 : item.admission.price;
     const priceEl = card.querySelector('.event-card__price-value');
     priceEl.value = String(priceValue);
-    priceEl.textContent = formatPrice(priceValue);
+    priceEl.textContent = formatAdmission(item.admission);
     const dateEl = card.querySelector('.event-card__date-value');
     dateEl.dateTime = item.eventDate;
     dateEl.textContent = formatDate(item.eventDate);

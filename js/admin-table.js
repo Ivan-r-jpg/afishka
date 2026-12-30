@@ -1,4 +1,4 @@
-import { formatDate, formatPrice } from './format.js';
+import { formatAdmission, formatDate } from './format.js';
 function createEventRow(item, template) {
     const fragment = template.content.cloneNode(true);
     const row = fragment.querySelector('.event-table__row');
@@ -6,8 +6,7 @@ function createEventRow(item, template) {
     row.querySelector('.event-table__date').textContent = formatDate(item.eventDate);
     row.querySelector('.event-table__location').textContent = item.location;
     const priceValue = item.admission.admission === 'free' ? 0 : item.admission.price;
-    row.querySelector('.event-table__price').textContent =
-        formatPrice(priceValue);
+    row.querySelector('.event-table__price').textContent = formatAdmission(item.admission);
     const editLink = row.querySelector('.event-table__edit-link');
     const editUrl = new URL('admin-edit.html', window.location.href);
     editUrl.searchParams.set('id', String(item.eventId));

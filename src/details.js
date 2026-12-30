@@ -1,4 +1,4 @@
-import { formatCategory, formatDate, formatPrice } from './format.js';
+import { formatAdmission, formatCategory, formatDate } from './format.js';
 
 function createSpecItem(label, valueNode) {
   const item = document.createElement('div');
@@ -122,7 +122,7 @@ export function renderEventDetails(item, container) {
     item.admission.admission === 'free' ? 0 : item.admission.price;
   const priceData = document.createElement('data');
   priceData.value = String(priceValue);
-  priceData.textContent = formatPrice(priceValue);
+  priceData.textContent = formatAdmission(item.admission);
 
   const dateTime = document.createElement('time');
   dateTime.dateTime = item.eventDate;
