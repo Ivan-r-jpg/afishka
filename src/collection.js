@@ -1,5 +1,9 @@
 const collator = new Intl.Collator('uk-UA');
 
+function getPrice(item) {
+  return item.admission.admission === 'free' ? 0 : item.admission.price;
+}
+
 export function normalize(text) {
   return String(text).trim().toLocaleLowerCase('uk-UA');
 }
@@ -42,11 +46,11 @@ export function compareByTitle(a, b) {
 }
 
 export function compareByPriceAsc(a, b) {
-  return a.ticketPrice - b.ticketPrice;
+  return getPrice(a) - getPrice(b);
 }
 
 export function compareByPriceDesc(a, b) {
-  return b.ticketPrice - a.ticketPrice;
+  return getPrice(b) - getPrice(a);
 }
 
 export function compareByDateAsc(a, b) {
@@ -94,11 +98,11 @@ export function calculateStats(items) {
 
     return {
       count: result.count + 1,
-      total: result.total + item.ticketPrice,
-      min: Math.min(result.min, item.ticketPrice),
-      max: Math.max(result.max, item.ticketPrice),
+      total: result.total + getPrice(item),
+      min: Math.min(result.min, getPrice(item)),
+      max: Math.max(result.max, getPrice(item)),
       inStock: result.inStock + (item.inStock ? 1 : 0),
-      freeCount: result.freeCount + (item.ticketPrice === 0 ? 1 : 0),
+      freeCount: result.freeCount + (getPrice(item) === 0 ? 1 : 0),
       nearestDate: isEarlier ? item.eventDate : result.nearestDate,
     };
   }, initial);

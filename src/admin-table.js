@@ -9,9 +9,10 @@ function createEventRow(item, template) {
     item.eventDate,
   );
   row.querySelector('.event-table__location').textContent = item.location;
-  row.querySelector('.event-table__price').textContent = formatPrice(
-    item.ticketPrice,
-  );
+  const priceValue =
+    item.admission.admission === 'free' ? 0 : item.admission.price;
+  row.querySelector('.event-table__price').textContent =
+    formatPrice(priceValue);
 
   const editLink = row.querySelector('.event-table__edit-link');
   const editUrl = new URL('admin-edit.html', window.location.href);

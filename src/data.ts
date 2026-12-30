@@ -1,4 +1,6 @@
-export const EVENTS = [
+import type { EventItem } from './types/event.js';
+
+export const EVENTS: readonly EventItem[] = [
   {
     eventId: 1,
     eventCode: 'AF-1001',
@@ -8,7 +10,7 @@ export const EVENTS = [
     imageAlt: 'Зображення концерту, скупчення людей',
     description:
       'Презентація нового альбому та виконання головних хітів. Драйвова атмосфера та живий звук. Увесь прибуток від продажу квитків піде на підтримку ЗСУ.',
-    ticketPrice: 500,
+    admission: { admission: 'paid', price: 500 },
     eventDate: '2026-10-15',
     startTime: '18:00',
     endTime: '22:00',
@@ -47,7 +49,7 @@ export const EVENTS = [
     imageAlt: 'Зображення розмітки HTML на екрані монітора',
     description:
       'Огляд сучасних патернів проєктування, побудова надійного REST API та оптимізація взаємодії з базами даних. Ідеально підійде для студентів-розробників та джуніорів.',
-    ticketPrice: 150,
+    admission: { admission: 'paid', price: 150 },
     eventDate: '2026-10-20',
     startTime: '14:00',
     endTime: '17:00',
@@ -81,7 +83,7 @@ export const EVENTS = [
     imageAlt: 'Зображення картин на стінах виставкової зали',
     description:
       'Масштабна експозиція робіт молодих українських митців. На вас чекають сучасний живопис, незвичні скульптури та інтерактивні візуальні інсталяції.',
-    ticketPrice: 200,
+    admission: { admission: 'paid', price: 200 },
     eventDate: '2026-11-05',
     startTime: '11:00',
     endTime: '18:00',
@@ -114,7 +116,7 @@ export const EVENTS = [
     poster: 'images/event4-L.png',
     imageAlt: 'Актори на сцені театру в історичних костюмах',
     description: 'Сучасне прочитання класичного твору з яскравою сценографією.',
-    ticketPrice: 300,
+    admission: { admission: 'paid', price: 300 },
     eventDate: '2026-11-12',
     startTime: '17:30',
     endTime: '21:00',
@@ -153,7 +155,7 @@ export const EVENTS = [
     imageAlt: 'Коміки на зеленому тлі',
     description:
       'Найкращі коміки країни збираються на одній сцені, щоб подарувати вечір гострої комедії, життєвих історій та імпровізації з глядачами.',
-    ticketPrice: 400,
+    admission: { admission: 'paid', price: 400 },
     eventDate: '2026-10-25',
     startTime: '18:30',
     endTime: '22:00',
@@ -187,7 +189,7 @@ export const EVENTS = [
     imageAlt: 'Зображення логотипу GitHub',
     description:
       'Практичне заняття для розробників. Навчимося створювати репозиторії, працювати з feature-гілками та вирішувати конфлікти при злитті коду.',
-    ticketPrice: 0,
+    admission: { admission: 'free' },
     eventDate: '2026-10-30',
     startTime: '17:00',
     endTime: '19:30',
@@ -221,7 +223,7 @@ export const EVENTS = [
     poster: 'images/event1-L.png',
     imageAlt: 'Сцена концертного залу під час виступу',
     description: 'Вечір симфонічної музики від провідних диригентів.',
-    ticketPrice: 650,
+    admission: { admission: 'paid', price: 650 },
     eventDate: '2026-02-14',
     startTime: '18:00',
     endTime: '21:00',
@@ -250,7 +252,7 @@ export const EVENTS = [
     imageAlt: 'Код вебсторінки на екрані ноутбука',
     description:
       'Глибоке практичне занурення у стандарти WCAG AA, роботу з програмами екранного доступу, правильне застосування атрибутів ARIA, побудову клавіатурної навігації без пасток фокусу та тестування інтерфейсів у DevTools. Учасники розберуть реальні кейси рефакторингу форм, модальних вікон і динамічних списків із живими областями, а також отримають чекліст для перевірки власних проєктів перед релізом.',
-    ticketPrice: 250,
+    admission: { admission: 'paid', price: 250 },
     eventDate: '2026-11-22',
     startTime: '10:00',
     endTime: '16:00',
@@ -284,7 +286,7 @@ export const EVENTS = [
     imageAlt: 'Акустичний виступ музикантів на камерній сцені',
     description:
       'Затишний вечір української акустичної музики просто неба. Живий звук, авторські пісні та тепла атмосфера.',
-    ticketPrice: 300,
+    admission: { admission: 'paid', price: 300 },
     eventDate: '2026-09-18',
     startTime: '18:00',
     endTime: '21:00',
@@ -313,7 +315,7 @@ export const EVENTS = [
     imageAlt: 'Глядачі на вечірньому кінопоказі просто неба',
     description:
       'Добірка сучасного європейського короткометражного кіно мовою оригіналу з українськими субтитрами та обговоренням.',
-    ticketPrice: 0,
+    admission: { admission: 'free' },
     eventDate: '2026-09-25',
     startTime: '19:30',
     endTime: '22:00',
@@ -342,7 +344,7 @@ export const EVENTS = [
     imageAlt: 'Стенди локальних виробників на міському ярмарку',
     description:
       'Фестиваль локальної кухні, крафтових сирів, десертів і музичних сетів від українських ді-джеїв.',
-    ticketPrice: 150,
+    admission: { admission: 'paid', price: 150 },
     eventDate: '2026-10-03',
     startTime: '12:00',
     endTime: '18:00',
@@ -371,7 +373,7 @@ export const EVENTS = [
     imageAlt: 'Світлове шоу на сцені електронного концерту',
     description:
       'Серія живих виступів українських електронних музикантів із візуальним супроводом та світловими інсталяціями.',
-    ticketPrice: 400,
+    admission: { admission: 'paid', price: 400 },
     eventDate: '2026-11-28',
     startTime: '20:00',
     endTime: '23:30',

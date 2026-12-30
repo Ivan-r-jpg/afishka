@@ -92,9 +92,10 @@ export function renderEventDetails(item, container) {
     detailsTitle.textContent = 'Детальна інформація про подію';
     const specsList = document.createElement('dl');
     specsList.className = 'event-specs';
+    const priceValue = item.admission.admission === 'free' ? 0 : item.admission.price;
     const priceData = document.createElement('data');
-    priceData.value = String(item.ticketPrice);
-    priceData.textContent = formatPrice(item.ticketPrice);
+    priceData.value = String(priceValue);
+    priceData.textContent = formatPrice(priceValue);
     const dateTime = document.createElement('time');
     dateTime.dateTime = item.eventDate;
     dateTime.textContent = formatDate(item.eventDate);

@@ -35,9 +35,11 @@ export function createCard(item, template, query = '') {
   card.querySelector('.event-card__venue').textContent =
     `Місце проведення: ${item.location}`;
 
+  const priceValue =
+    item.admission.admission === 'free' ? 0 : item.admission.price;
   const priceEl = card.querySelector('.event-card__price-value');
-  priceEl.value = String(item.ticketPrice);
-  priceEl.textContent = formatPrice(item.ticketPrice);
+  priceEl.value = String(priceValue);
+  priceEl.textContent = formatPrice(priceValue);
 
   const dateEl = card.querySelector('.event-card__date-value');
   dateEl.dateTime = item.eventDate;

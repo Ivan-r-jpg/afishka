@@ -38,7 +38,10 @@ export function formDataToItem(formData, existingItem = null) {
       : (existingItem?.poster ?? DEFAULT_POSTER),
     imageAlt: existingItem?.imageAlt ?? title,
     description: normalizeText(formData.get('description')),
-    ticketPrice: Number(formData.get('ticketPrice')),
+    admission:
+      Number(formData.get('ticketPrice')) === 0
+        ? { admission: 'free' }
+        : { admission: 'paid', price: Number(formData.get('ticketPrice')) },
     availableSeats: parseOptionalNumber(formData.get('availableSeats')),
     eventDate: normalizeText(formData.get('eventDate')),
     startTime: normalizeText(formData.get('startTime')),
@@ -71,5 +74,10 @@ export function fillForm(form, item) {
     }
 
     field.value = value === null || value === undefined ? '' : String(value);
+  }
+  const priceField = form.elements.namedItem('ticketPrice');
+  if (priceField && item.admission) {
+    priceField.value =
+      item.admission.admission === 'free' ? '0' : String(item.admission.price);
   }
 }
