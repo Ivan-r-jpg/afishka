@@ -1,24 +1,7 @@
-export const DEFAULT_STATE = {
-    query: '',
-    category: 'all',
-    sort: 'title-asc',
-};
-const VALID_CATEGORIES = new Set([
-    'all',
-    'concert',
-    'lecture',
-    'exhibition',
-    'performance',
-    'workshop',
-    'other',
-]);
-const VALID_SORTS = new Set([
-    'title-asc',
-    'price-asc',
-    'price-desc',
-    'date-asc',
-    'date-desc',
-]);
+import { EVENT_TYPES } from './types/event.js';
+import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
+const VALID_CATEGORIES = new Set(['all', ...EVENT_TYPES]);
+const VALID_SORTS = new Set(SORT_KEYS);
 export function readFilterState(form) {
     const data = new FormData(form);
     return {

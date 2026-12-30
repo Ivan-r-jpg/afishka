@@ -4,7 +4,8 @@ import { applyFilters, calculateStats, countByCategory, } from './collection.js'
 import { EVENTS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
-import { DEFAULT_STATE, applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
+import { applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 import { EVENT_COUNT_FORMS, pluralize } from './format.js';
 import { renderStats } from './stats.js';
 const filtersForm = requireElement('#filters-form');

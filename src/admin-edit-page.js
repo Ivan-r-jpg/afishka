@@ -1,3 +1,4 @@
+import { lookupItem } from './collection.js';
 import { createCard } from './card.js';
 import { EVENTS } from './data.js';
 import { requireElement } from './dom.js';
@@ -38,18 +39,16 @@ const notFoundContainer = requireElement('#edit-not-found');
 const editSection = requireElement('#event-edit-section');
 
 const idParam = new URLSearchParams(window.location.search).get('id');
-const eventItem =
-  idParam !== null
-    ? (EVENTS.find((item) => String(item.eventId) === idParam) ?? null)
-    : null;
+const result = lookupItem(EVENTS, idParam);
 
-if (eventItem === null) {
+if (result.status === 'not-found') {
   document.title = 'Позицію не знайдено – Afishka';
   titleEl.textContent = 'Позицію не знайдено';
   breadcrumbEl.textContent = 'Позицію не знайдено';
   editSection.hidden = true;
-  renderNotFound(notFoundContainer, idParam);
+  renderNotFound(notFoundContainer, result.id);
 } else {
+  const eventItem = result.item;
   const editForm = requireElement('#event-edit-form');
   const errorSummary = requireElement('#error-summary');
   const previewSection = requireElement('#preview-section');
