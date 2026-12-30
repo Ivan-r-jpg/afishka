@@ -1,7 +1,11 @@
 import { normalize } from './collection.js';
+import type { NewEventItem } from './types/event.js';
+import type { ValidationContext, Validator } from './types/validation.js';
 
-export function validateTrimmedLength(min, max) {
-  return (value) => {
+type FeedbackField = 'userName' | 'ticketCount' | 'review';
+
+export function validateTrimmedLength(min: number, max?: number): Validator {
+  return (value: string): string => {
     if (value === '') {
       return '';
     }
@@ -17,7 +21,10 @@ export function validateTrimmedLength(min, max) {
   };
 }
 
-export function validateTitleUnique(value, context) {
+export const validateTitleUnique: Validator = (
+  value: string,
+  context: ValidationContext,
+): string => {
   const needle = normalize(value);
   if (needle === '') {
     return '';
@@ -34,19 +41,25 @@ export function validateTitleUnique(value, context) {
   );
 
   return duplicate ? 'Подія з такою назвою вже є в каталозі' : '';
-}
+};
 
-export function validateDateInFuture(value, context) {
-  if (value === '') {
+export const validateDateInFuture: Validator = (
+  value: string,
+  context: ValidationContext,
+): string => {
+  if (value === '' || !context.today) {
     return '';
   }
 
   return value <= context.today
     ? 'Дата проведення має бути в майбутньому (пізніше сьогоднішньої)'
     : '';
-}
+};
 
-export function validateEndTimeAfterStart(value, context) {
+export const validateEndTimeAfterStart: Validator = (
+  value: string,
+  context: ValidationContext,
+): string => {
   const startTime = context.values?.startTime ?? '';
   if (value === '' || startTime === '') {
     return '';
@@ -55,9 +68,12 @@ export function validateEndTimeAfterStart(value, context) {
   return value <= startTime
     ? 'Час завершення має бути пізніше часу початку'
     : '';
-}
+};
 
-export function validateTicketsWithinSeats(value, context) {
+export const validateTicketsWithinSeats: Validator = (
+  value: string,
+  context: ValidationContext,
+): string => {
   if (value === '') {
     return '';
   }
@@ -74,7 +90,7 @@ export function validateTicketsWithinSeats(value, context) {
   return Number(value) > seats
     ? `Не може перевищувати кількість вільних місць (${seats})`
     : '';
-}
+};
 
 export const ADMIN_RULES = {
   title: [validateTrimmedLength(5, 100), validateTitleUnique],
@@ -82,10 +98,10 @@ export const ADMIN_RULES = {
   location: [validateTrimmedLength(5, 120)],
   eventDate: [validateDateInFuture],
   endTime: [validateEndTimeAfterStart],
-};
+} satisfies Partial<Record<keyof NewEventItem, readonly Validator[]>>;
 
 export const FEEDBACK_RULES = {
   userName: [validateTrimmedLength(3, 50)],
   ticketCount: [validateTicketsWithinSeats],
   review: [validateTrimmedLength(10, 500)],
-};
+} satisfies Partial<Record<FeedbackField, readonly Validator[]>>;
