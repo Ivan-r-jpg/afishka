@@ -3,11 +3,11 @@ import { EVENTS } from './data.js';
 import { renderEventDetails, renderNotFound } from './details.js';
 import { requireElement } from './dom.js';
 
-const titleEl = requireElement('#event-title');
-const breadcrumbEl = requireElement('#breadcrumb-current');
-const navBlock = requireElement('#event-nav-block');
-const rootContainer = requireElement('#event-details-root');
-const reviewsSection = requireElement('#event-reviews-section');
+const titleEl = requireElement('#event-title', HTMLHeadingElement);
+const breadcrumbEl = requireElement('#breadcrumb-current', HTMLLIElement);
+const navBlock = requireElement('#event-nav-block', HTMLDivElement);
+const rootContainer = requireElement('#event-details-root', HTMLDivElement);
+const reviewsSection = requireElement('#event-reviews-section', HTMLElement);
 
 const idParam = new URLSearchParams(window.location.search).get('id');
 const result = lookupItem(EVENTS, idParam);

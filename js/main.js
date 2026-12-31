@@ -8,12 +8,12 @@ import { applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } 
 import { DEFAULT_STATE } from './types/filter-state.js';
 import { EVENT_COUNT_FORMS, pluralize } from './format.js';
 import { renderStats } from './stats.js';
-const filtersForm = requireElement('#filters-form');
-const eventsList = requireElement('.events-list');
-const cardTemplate = requireElement('#event-card-template');
-const favoritesCounter = requireElement('.favorites-counter');
-const resultsCount = requireElement('#results-count');
-const statsPanel = requireElement('#stats-panel');
+const filtersForm = requireElement('#filters-form', HTMLFormElement);
+const eventsList = requireElement('.events-list', HTMLDivElement);
+const cardTemplate = requireElement('#event-card-template', HTMLTemplateElement);
+const favoritesCounter = requireElement('.favorites-counter', HTMLParagraphElement);
+const resultsCount = requireElement('#results-count', HTMLParagraphElement);
+const statsPanel = requireElement('#stats-panel', HTMLDListElement);
 let state = readStateFromUrl();
 applyStateToForm(filtersForm, state);
 function update() {

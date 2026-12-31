@@ -12,14 +12,14 @@ function getTodayIso() {
     const day = String(now.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
 }
-const eventsBody = requireElement('#admin-events-body');
-const rowTemplate = requireElement('#admin-event-row-template');
-const eventForm = requireElement('#event-form');
-const errorSummary = requireElement('#error-summary');
-const previewSection = requireElement('#preview-section');
-const previewCard = requireElement('#preview-card');
-const previewJson = requireElement('#preview-json');
-const cardTemplate = requireElement('#event-card-template');
+const eventsBody = requireElement('#admin-events-body', HTMLTableSectionElement);
+const rowTemplate = requireElement('#admin-event-row-template', HTMLTemplateElement);
+const eventForm = requireElement('#event-form', HTMLFormElement);
+const errorSummary = requireElement('#error-summary', HTMLDivElement);
+const previewSection = requireElement('#preview-section', HTMLElement);
+const previewCard = requireElement('#preview-card', HTMLDivElement);
+const previewJson = requireElement('#preview-json', HTMLPreElement);
+const cardTemplate = requireElement('#event-card-template', HTMLTemplateElement);
 renderAdminTable(EVENTS, eventsBody, rowTemplate);
 setupFormValidation(eventForm, {
     rules: ADMIN_RULES,

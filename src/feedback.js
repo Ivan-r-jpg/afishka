@@ -3,9 +3,9 @@ import { requireElement } from './dom.js';
 import { setupFormValidation } from './form-validation.js';
 import { FEEDBACK_RULES } from './validators.js';
 
-const reviewForm = requireElement('#review-form');
-const errorSummary = requireElement('#review-error-summary');
-const successEl = requireElement('#review-success');
+const reviewForm = requireElement('#review-form', HTMLFormElement);
+const errorSummary = requireElement('#review-error-summary', HTMLDivElement);
+const successEl = requireElement('#review-success', HTMLParagraphElement);
 
 const idParam = new URLSearchParams(window.location.search).get('id');
 const eventItem =

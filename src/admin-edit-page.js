@@ -33,10 +33,10 @@ function renderNotFound(container, requestedId) {
   container.hidden = false;
 }
 
-const titleEl = requireElement('#edit-title');
-const breadcrumbEl = requireElement('#breadcrumb-current');
-const notFoundContainer = requireElement('#edit-not-found');
-const editSection = requireElement('#event-edit-section');
+const titleEl = requireElement('#edit-title', HTMLHeadingElement);
+const breadcrumbEl = requireElement('#breadcrumb-current', HTMLLIElement);
+const notFoundContainer = requireElement('#edit-not-found', HTMLDivElement);
+const editSection = requireElement('#event-edit-section', HTMLElement);
 
 const idParam = new URLSearchParams(window.location.search).get('id');
 const result = lookupItem(EVENTS, idParam);
@@ -48,14 +48,15 @@ if (result.status === 'not-found') {
   editSection.hidden = true;
   renderNotFound(notFoundContainer, result.id);
 } else {
-  const eventItem = result.item;
-  const editForm = requireElement('#event-edit-form');
-  const errorSummary = requireElement('#error-summary');
-  const previewSection = requireElement('#preview-section');
-  const previewCard = requireElement('#preview-card');
-  const previewJson = requireElement('#preview-json');
-  const cardTemplate = requireElement('#event-card-template');
-
+  const editForm = requireElement('#event-edit-form', HTMLFormElement);
+const errorSummary = requireElement('#error-summary', HTMLDivElement);
+const previewSection = requireElement('#preview-section', HTMLElement);
+const previewCard = requireElement('#preview-card', HTMLDivElement);
+const previewJson = requireElement('#preview-json', HTMLPreElement);
+const cardTemplate = requireElement(
+  '#event-card-template',
+  HTMLTemplateElement,
+);
   document.title = `Редагування: ${eventItem.title} – Afishka`;
   titleEl.textContent = eventItem.title;
   breadcrumbEl.textContent = `Редагування: ${eventItem.title}`;
