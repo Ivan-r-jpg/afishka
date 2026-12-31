@@ -1,39 +1,43 @@
-import { EVENT_TYPES } from './types/event.js';
-import { DEFAULT_STATE, SORT_KEYS } from './types/filter-state.js';
-const VALID_CATEGORIES = new Set(['all', ...EVENT_TYPES]);
-const VALID_SORTS = new Set(SORT_KEYS);
-export function readFilterState(form) {
-    const data = new FormData(form);
+import { readText } from './form-values.js';
+import { isCategoryFilter, isSortKey } from './guards.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
+export function readFilterState(data) {
+    const category = readText(data, 'category');
+    const sort = readText(data, 'sort');
     return {
-        query: String(data.get('query') ?? DEFAULT_STATE.query),
-        category: String(data.get('category') ?? DEFAULT_STATE.category),
-        sort: String(data.get('sort') ?? DEFAULT_STATE.sort),
+        query: readText(data, 'query'),
+        category: isCategoryFilter(category)
+            ? category
+            : DEFAULT_STATE.category,
+        sort: isSortKey(sort) ? sort : DEFAULT_STATE.sort,
     };
 }
 export function readStateFromUrl(search = window.location.search) {
     const params = new URLSearchParams(search);
     const rawQuery = params.get('query');
-    const rawCategory = params.get('category');
-    const rawSort = params.get('sort');
+    const rawCategory = params.get('category') ?? '';
+    const rawSort = params.get('sort') ?? '';
     return {
         query: rawQuery !== null ? rawQuery : DEFAULT_STATE.query,
-        category: VALID_CATEGORIES.has(rawCategory)
+        category: isCategoryFilter(rawCategory)
             ? rawCategory
             : DEFAULT_STATE.category,
-        sort: VALID_SORTS.has(rawSort) ? rawSort : DEFAULT_STATE.sort,
+        sort: isSortKey(rawSort) ? rawSort : DEFAULT_STATE.sort,
     };
 }
 export function applyStateToForm(form, state) {
     const queryInput = form.elements.namedItem('query');
-    if (queryInput) {
+    if (queryInput instanceof HTMLInputElement) {
         queryInput.value = state.query;
     }
     const categoryInputs = form.querySelectorAll('input[name="category"]');
     for (const input of categoryInputs) {
-        input.checked = input.value === state.category;
+        if (input instanceof HTMLInputElement) {
+            input.checked = input.value === state.category;
+        }
     }
     const sortSelect = form.elements.namedItem('sort');
-    if (sortSelect) {
+    if (sortSelect instanceof HTMLSelectElement) {
         sortSelect.value = state.sort;
     }
 }

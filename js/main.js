@@ -5,9 +5,9 @@ import { EVENTS } from './data.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
-import { DEFAULT_STATE } from './types/filter-state.js';
 import { EVENT_COUNT_FORMS, pluralize } from './format.js';
 import { renderStats } from './stats.js';
+import { DEFAULT_STATE } from './types/filter-state.js';
 const filtersForm = requireElement('#filters-form', HTMLFormElement);
 const eventsList = requireElement('.events-list', HTMLDivElement);
 const cardTemplate = requireElement('#event-card-template', HTMLTemplateElement);
@@ -33,23 +33,27 @@ function update() {
     syncStateToUrl(state);
 }
 const handleSearchInput = debounce(() => {
-    state = readFilterState(filtersForm);
+    state = readFilterState(new FormData(filtersForm));
     update();
 }, 250);
 filtersForm.addEventListener('input', (event) => {
-    if (event.target.name === 'query') {
+    if (event.target instanceof HTMLInputElement &&
+        event.target.name === 'query') {
         handleSearchInput();
     }
 });
 filtersForm.addEventListener('change', (event) => {
-    if (event.target.name === 'category' || event.target.name === 'sort') {
-        state = readFilterState(filtersForm);
+    if ((event.target instanceof HTMLInputElement &&
+        event.target.name === 'category') ||
+        (event.target instanceof HTMLSelectElement &&
+            event.target.name === 'sort')) {
+        state = readFilterState(new FormData(filtersForm));
         update();
     }
 });
 filtersForm.addEventListener('submit', (event) => {
     event.preventDefault();
-    state = readFilterState(filtersForm);
+    state = readFilterState(new FormData(filtersForm));
     update();
 });
 filtersForm.addEventListener('reset', () => {
