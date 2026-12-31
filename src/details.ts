@@ -1,6 +1,16 @@
+import type { LookupResult } from './collection.js';
 import { formatAdmission, formatCategory, formatDate } from './format.js';
+import type { EventItem, ScheduleItem } from './types/event.js';
 
-function createSpecItem(label, valueNode) {
+export interface DetailsPageElements {
+  titleEl: HTMLHeadingElement;
+  breadcrumbEl: HTMLLIElement;
+  navBlock: HTMLDivElement;
+  rootContainer: HTMLDivElement;
+  reviewsSection: HTMLElement;
+}
+
+function createSpecItem(label: string, valueNode: string | Node): HTMLDivElement {
   const item = document.createElement('div');
   item.className = 'event-specs__item';
 
@@ -20,7 +30,7 @@ function createSpecItem(label, valueNode) {
   return item;
 }
 
-function createScheduleTable(schedule) {
+function createScheduleTable(schedule: readonly ScheduleItem[]): HTMLElement {
   const section = document.createElement('section');
   section.className = 'event-program';
   section.id = 'event-table';
@@ -87,7 +97,10 @@ function createScheduleTable(schedule) {
   return section;
 }
 
-export function renderEventDetails(item, container) {
+export function renderEventDetails(
+  item: EventItem,
+  container: HTMLElement,
+): void {
   const overview = document.createElement('div');
   overview.className = 'event-overview';
 
@@ -164,7 +177,10 @@ export function renderEventDetails(item, container) {
   container.replaceChildren(overview, programSection);
 }
 
-export function renderNotFound(container, requestedId) {
+export function renderNotFound(
+  container: HTMLElement,
+  requestedId: string | null,
+): void {
   const box = document.createElement('section');
   box.className = 'events-list__empty';
 
@@ -180,4 +196,34 @@ export function renderNotFound(container, requestedId) {
 
   box.append(text, link);
   container.replaceChildren(box);
+}
+
+export function renderDetailsResult(
+  result: LookupResult,
+  elements: DetailsPageElements,
+): void {
+  switch (result.status) {
+    case 'not-found':
+      document.title = 'Позицію не знайдено – Afishka';
+      elements.titleEl.textContent = 'Позицію не знайдено';
+      elements.breadcrumbEl.textContent = 'Позицію не знайдено';
+      elements.navBlock.hidden = true;
+      elements.reviewsSection.hidden = true;
+      renderNotFound(elements.rootContainer, result.id);
+      break;
+    case 'found': {
+      const eventItem = result.item;
+      document.title = `${eventItem.title} – Afishka`;
+      elements.titleEl.textContent = eventItem.title;
+      elements.breadcrumbEl.textContent = eventItem.title;
+      elements.navBlock.hidden = false;
+      elements.reviewsSection.hidden = false;
+      renderEventDetails(eventItem, elements.rootContainer);
+      break;
+    }
+    default: {
+      const exhaustive: never = result;
+      throw new Error(`Невідомий статус пошуку: ${String(exhaustive)}`);
+    }
+  }
 }

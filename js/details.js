@@ -134,4 +134,30 @@ export function renderNotFound(container, requestedId) {
     box.append(text, link);
     container.replaceChildren(box);
 }
+export function renderDetailsResult(result, elements) {
+    switch (result.status) {
+        case 'not-found':
+            document.title = 'Позицію не знайдено – Afishka';
+            elements.titleEl.textContent = 'Позицію не знайдено';
+            elements.breadcrumbEl.textContent = 'Позицію не знайдено';
+            elements.navBlock.hidden = true;
+            elements.reviewsSection.hidden = true;
+            renderNotFound(elements.rootContainer, result.id);
+            break;
+        case 'found': {
+            const eventItem = result.item;
+            document.title = `${eventItem.title} – Afishka`;
+            elements.titleEl.textContent = eventItem.title;
+            elements.breadcrumbEl.textContent = eventItem.title;
+            elements.navBlock.hidden = false;
+            elements.reviewsSection.hidden = false;
+            renderEventDetails(eventItem, elements.rootContainer);
+            break;
+        }
+        default: {
+            const exhaustive = result;
+            throw new Error(`Невідомий статус пошуку: ${String(exhaustive)}`);
+        }
+    }
+}
 //# sourceMappingURL=details.js.map
