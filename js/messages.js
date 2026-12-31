@@ -14,6 +14,9 @@ const NATIVE_MESSAGES = {
         if (field.type === 'radio' && field.name === 'rating') {
             return 'Оберіть оцінку';
         }
+        if (field.type === 'radio' && field.name === 'admission') {
+            return 'Оберіть тип входу';
+        }
         if (field.type === 'checkbox') {
             if (field.name === 'consent') {
                 return 'Підтвердьте згоду з правилами публікації відгуків';

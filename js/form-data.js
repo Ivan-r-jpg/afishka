@@ -1,73 +1,149 @@
+import { isFormField } from './form-fields.js';
+import { clearFieldError, showErrorByFieldName } from './form-validation.js';
+import { normalizeText, parseOptionalNumber, readText, } from './form-values.js';
+import { isAdmissionKind, isCategory } from './guards.js';
 const DEFAULT_POSTER = 'images/event1-L.png';
-export function normalizeText(value) {
-    return String(value ?? '')
-        .trim()
-        .replace(/\s+/g, ' ');
-}
-function parseOptionalNumber(rawValue) {
-    const trimmed = String(rawValue ?? '').trim();
-    return trimmed === '' ? null : Number(trimmed);
-}
 function resolveEventId(rawId, existingItem) {
-    const trimmed = String(rawId ?? '').trim();
+    const trimmed = rawId.trim();
     if (trimmed !== '') {
         const asNumber = Number(trimmed);
         return Number.isNaN(asNumber) ? trimmed : asNumber;
     }
-    if (existingItem?.eventId !== undefined) {
+    if (existingItem !== null) {
         return existingItem.eventId;
     }
     return crypto.randomUUID();
 }
-export function formDataToItem(formData, existingItem = null) {
-    const title = normalizeText(formData.get('title'));
-    const rawPoster = formData.get('poster');
-    const hasUploadedPoster = rawPoster instanceof File && rawPoster.size > 0;
-    return {
-        eventId: resolveEventId(formData.get('eventId'), existingItem),
-        eventCode: normalizeText(formData.get('eventCode')),
+function parseAdmission(data) {
+    const kind = readText(data, 'admission');
+    if (!isAdmissionKind(kind)) {
+        return null;
+    }
+    if (kind === 'free') {
+        return { admission: 'free' };
+    }
+    const price = parseOptionalNumber(readText(data, 'ticketPrice'));
+    if (price === null || price <= 0) {
+        return null;
+    }
+    return { admission: 'paid', price };
+}
+export function formDataToItem(data, existingItem = null) {
+    const category = normalizeText(readText(data, 'category'));
+    if (!isCategory(category)) {
+        return { ok: false, field: 'category' };
+    }
+    const admission = parseAdmission(data);
+    if (admission === null) {
+        return { ok: false, field: 'admission' };
+    }
+    const rawSeats = readText(data, 'availableSeats');
+    const availableSeats = parseOptionalNumber(rawSeats);
+    if (rawSeats.trim() !== '' && availableSeats === null) {
+        return { ok: false, field: 'availableSeats' };
+    }
+    const title = normalizeText(readText(data, 'title'));
+    const rawPoster = data.get('poster');
+    const poster = rawPoster instanceof File && rawPoster.size > 0
+        ? URL.createObjectURL(rawPoster)
+        : (existingItem?.poster ?? DEFAULT_POSTER);
+    const newItem = {
+        eventCode: normalizeText(readText(data, 'eventCode')),
         title,
-        category: normalizeText(formData.get('category')),
-        poster: hasUploadedPoster
-            ? URL.createObjectURL(rawPoster)
-            : (existingItem?.poster ?? DEFAULT_POSTER),
+        category,
+        poster,
         imageAlt: existingItem?.imageAlt ?? title,
-        description: normalizeText(formData.get('description')),
-        admission: Number(formData.get('ticketPrice')) === 0
-            ? { admission: 'free' }
-            : { admission: 'paid', price: Number(formData.get('ticketPrice')) },
-        availableSeats: parseOptionalNumber(formData.get('availableSeats')),
-        eventDate: normalizeText(formData.get('eventDate')),
-        startTime: normalizeText(formData.get('startTime')),
-        endTime: normalizeText(formData.get('endTime')),
-        location: normalizeText(formData.get('location')),
-        inStock: formData.has('inStock'),
+        description: normalizeText(readText(data, 'description')),
+        admission,
+        availableSeats,
+        eventDate: normalizeText(readText(data, 'eventDate')),
+        startTime: normalizeText(readText(data, 'startTime')),
+        endTime: normalizeText(readText(data, 'endTime')),
+        location: normalizeText(readText(data, 'location')),
+        inStock: data.has('inStock'),
         schedule: existingItem?.schedule ?? [],
     };
+    return {
+        ok: true,
+        item: {
+            eventId: resolveEventId(readText(data, 'eventId'), existingItem),
+            ...newItem,
+        },
+    };
 }
-export function fillForm(form, item) {
-    for (const [name, value] of Object.entries(item)) {
-        const field = form.elements.namedItem(name);
-        if (field === null) {
-            continue;
-        }
-        if (field instanceof RadioNodeList) {
-            field.value = value === null || value === undefined ? '' : String(value);
-            continue;
-        }
+function setFieldValue(form, name, value) {
+    const field = form.elements.namedItem(name);
+    if (field === null) {
+        return;
+    }
+    if (field instanceof RadioNodeList) {
+        field.value = typeof value === 'boolean' ? '' : value;
+        return;
+    }
+    if (!isFormField(field)) {
+        return;
+    }
+    if (field instanceof HTMLInputElement) {
         if (field.type === 'file') {
-            continue;
+            return;
         }
         if (field.type === 'checkbox') {
             field.checked = Boolean(value);
-            continue;
+            return;
         }
-        field.value = value === null || value === undefined ? '' : String(value);
     }
-    const priceField = form.elements.namedItem('ticketPrice');
-    if (priceField && item.admission) {
-        priceField.value =
-            item.admission.admission === 'free' ? '0' : String(item.admission.price);
+    field.value = typeof value === 'boolean' ? '' : value;
+}
+export function syncAdmissionField(form) {
+    const admissionControl = form.elements.namedItem('admission');
+    const priceControl = form.elements.namedItem('ticketPrice');
+    if (!(admissionControl instanceof RadioNodeList) ||
+        !(priceControl instanceof HTMLInputElement)) {
+        return;
     }
+    const isFree = admissionControl.value === 'free';
+    priceControl.disabled = isFree;
+    priceControl.required = !isFree;
+    if (isFree) {
+        priceControl.value = '';
+        priceControl.setCustomValidity('');
+        clearFieldError(priceControl);
+    }
+}
+export function fillForm(form, item) {
+    setFieldValue(form, 'eventId', String(item.eventId));
+    setFieldValue(form, 'eventCode', item.eventCode);
+    setFieldValue(form, 'title', item.title);
+    setFieldValue(form, 'category', item.category);
+    setFieldValue(form, 'description', item.description);
+    setFieldValue(form, 'admission', item.admission.admission);
+    setFieldValue(form, 'ticketPrice', item.admission.admission === 'paid' ? String(item.admission.price) : '');
+    setFieldValue(form, 'availableSeats', item.availableSeats === null ? '' : String(item.availableSeats));
+    setFieldValue(form, 'eventDate', item.eventDate);
+    setFieldValue(form, 'startTime', item.startTime);
+    setFieldValue(form, 'endTime', item.endTime);
+    setFieldValue(form, 'location', item.location);
+    setFieldValue(form, 'inStock', item.inStock);
+    syncAdmissionField(form);
+}
+export function showParseError(form, field, data) {
+    if (field === 'category') {
+        showErrorByFieldName(form, 'category', 'Оберіть коректну категорію зі списку');
+        return;
+    }
+    if (field === 'admission') {
+        if (readText(data, 'admission') === 'paid') {
+            showErrorByFieldName(form, 'ticketPrice', 'Введіть коректну ціну квитка більше 0');
+        }
+        else {
+            showErrorByFieldName(form, 'admission', 'Оберіть коректний тип входу');
+        }
+        return;
+    }
+    if (field === 'availableSeats') {
+        showErrorByFieldName(form, 'availableSeats', 'Введіть коректну кількість вільних місць');
+        return;
+    }
+    showErrorByFieldName(form, field, 'Перевірте коректність значення');
 }
 //# sourceMappingURL=form-data.js.map

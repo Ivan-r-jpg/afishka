@@ -2,11 +2,15 @@ import { renderAdminTable } from './admin-table.js';
 import { createCard } from './card.js';
 import { EVENTS } from './data.js';
 import { requireElement } from './dom.js';
-import { formDataToItem } from './form-data.js';
+import {
+  formDataToItem,
+  showParseError,
+  syncAdmissionField,
+} from './form-data.js';
 import { setupFormValidation } from './form-validation.js';
 import { ADMIN_RULES } from './validators.js';
 
-function getTodayIso() {
+function getTodayIso(): string {
   const now = new Date();
   const year = now.getFullYear();
   const month = String(now.getMonth() + 1).padStart(2, '0');
@@ -14,10 +18,7 @@ function getTodayIso() {
   return `${year}-${month}-${day}`;
 }
 
-const eventsBody = requireElement(
-  '#admin-events-body',
-  HTMLTableSectionElement,
-);
+const eventsBody = requireElement('#admin-events-body', HTMLTableSectionElement);
 const rowTemplate = requireElement(
   '#admin-event-row-template',
   HTMLTemplateElement,
@@ -33,6 +34,16 @@ const cardTemplate = requireElement(
 );
 
 renderAdminTable(EVENTS, eventsBody, rowTemplate);
+syncAdmissionField(eventForm);
+
+eventForm.addEventListener('change', (event) => {
+  if (
+    event.target instanceof HTMLInputElement &&
+    event.target.name === 'admission'
+  ) {
+    syncAdmissionField(eventForm);
+  }
+});
 
 setupFormValidation(eventForm, {
   rules: ADMIN_RULES,
@@ -46,16 +57,24 @@ setupFormValidation(eventForm, {
     today: getTodayIso(),
   }),
   onSuccess: (formData) => {
-    const item = formDataToItem(formData);
-    const card = createCard(item, cardTemplate);
+    const parsed = formDataToItem(formData);
+    if (!parsed.ok) {
+      previewSection.hidden = true;
+      previewCard.replaceChildren();
+      previewJson.textContent = '';
+      showParseError(eventForm, parsed.field, formData);
+      return;
+    }
 
+    const card = createCard(parsed.item, cardTemplate);
     previewCard.replaceChildren(card);
-    previewJson.textContent = JSON.stringify(item, null, 2);
+    previewJson.textContent = JSON.stringify(parsed.item, null, 2);
     previewSection.hidden = false;
   },
   onReset: () => {
     previewSection.hidden = true;
     previewCard.replaceChildren();
     previewJson.textContent = '';
+    queueMicrotask(() => syncAdmissionField(eventForm));
   },
 });

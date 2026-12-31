@@ -203,6 +203,37 @@
               <p class="form__error" id="description-error"></p>
             </div>
 
+            <fieldset
+              class="form__fieldset form__field--full"
+              id="admission-group"
+              aria-describedby="admission-error"
+            >
+              <legend class="form__legend">Тип входу:</legend>
+              <div class="form__radio-group">
+                <label class="form__label">
+                  <input
+                    class="form__radio"
+                    type="radio"
+                    name="admission"
+                    value="paid"
+                    checked
+                    required
+                  />
+                  Платно
+                </label>
+                <label class="form__label">
+                  <input
+                    class="form__radio"
+                    type="radio"
+                    name="admission"
+                    value="free"
+                  />
+                  Безкоштовно
+                </label>
+              </div>
+              <p class="form__error" id="admission-error"></p>
+            </fieldset>
+
             <div class="form__field">
               <label class="form__label" for="event-price">Ціна (грн):</label>
               <input
@@ -211,13 +242,14 @@
                 id="event-price"
                 name="ticketPrice"
                 required
-                min="0"
+                min="0.01"
                 max="10000"
                 step="0.01"
                 aria-describedby="price-hint price-error"
               />
               <p class="form__hint" id="price-hint">
-                Від 0 до 10 000 грн, з кроком 0.01.
+                Від 0.01 до 10 000 грн, з кроком 0.01 (вимкнено для безкоштовних
+                подій).
               </p>
               <p class="form__error" id="price-error"></p>
             </div>

@@ -1,8 +1,8 @@
-import { lookupItem } from './collection.js';
 import { createCard } from './card.js';
+import { lookupItem } from './collection.js';
 import { EVENTS } from './data.js';
 import { requireElement } from './dom.js';
-import { fillForm, formDataToItem } from './form-data.js';
+import { fillForm, formDataToItem, showParseError, syncAdmissionField, } from './form-data.js';
 import { setupFormValidation } from './form-validation.js';
 import { ADMIN_RULES } from './validators.js';
 function getTodayIso() {
@@ -11,6 +11,9 @@ function getTodayIso() {
     const month = String(now.getMonth() + 1).padStart(2, '0');
     const day = String(now.getDate()).padStart(2, '0');
     return `${year}-${month}-${day}`;
+}
+function readItemId(search) {
+    return new URLSearchParams(search).get('id');
 }
 function renderNotFound(container, requestedId) {
     const box = document.createElement('section');
@@ -31,8 +34,7 @@ const titleEl = requireElement('#edit-title', HTMLHeadingElement);
 const breadcrumbEl = requireElement('#breadcrumb-current', HTMLLIElement);
 const notFoundContainer = requireElement('#edit-not-found', HTMLDivElement);
 const editSection = requireElement('#event-edit-section', HTMLElement);
-const idParam = new URLSearchParams(window.location.search).get('id');
-const result = lookupItem(EVENTS, idParam);
+const result = lookupItem(EVENTS, readItemId(window.location.search));
 if (result.status === 'not-found') {
     document.title = 'Позицію не знайдено – Afishka';
     titleEl.textContent = 'Позицію не знайдено';
@@ -54,11 +56,17 @@ else {
     function populateForm() {
         fillForm(editForm, eventItem);
         const agreement = editForm.elements.namedItem('agreement');
-        if (agreement) {
+        if (agreement instanceof HTMLInputElement) {
             agreement.checked = true;
         }
     }
     populateForm();
+    editForm.addEventListener('change', (event) => {
+        if (event.target instanceof HTMLInputElement &&
+            event.target.name === 'admission') {
+            syncAdmissionField(editForm);
+        }
+    });
     setupFormValidation(editForm, {
         rules: ADMIN_RULES,
         summaryEl: errorSummary,
@@ -71,10 +79,17 @@ else {
             today: getTodayIso(),
         }),
         onSuccess: (formData) => {
-            const updatedItem = formDataToItem(formData, eventItem);
-            const card = createCard(updatedItem, cardTemplate);
+            const parsed = formDataToItem(formData, eventItem);
+            if (!parsed.ok) {
+                previewSection.hidden = true;
+                previewCard.replaceChildren();
+                previewJson.textContent = '';
+                showParseError(editForm, parsed.field, formData);
+                return;
+            }
+            const card = createCard(parsed.item, cardTemplate);
             previewCard.replaceChildren(card);
-            previewJson.textContent = JSON.stringify(updatedItem, null, 2);
+            previewJson.textContent = JSON.stringify(parsed.item, null, 2);
             previewSection.hidden = false;
         },
         onReset: (event) => {
