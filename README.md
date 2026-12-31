@@ -93,6 +93,12 @@
 [`src/types/`](src/types/). Джерельні TypeScript-файли розміщені в [`src/`](src/),
 а відповідні браузерні модулі з source map генеруються у [`js/`](js/).
 
+Стан фільтрів каталогу читається з форми та URL у [`src/filters.ts`](src/filters.ts).
+Допустимість категорій, сортування та інших значень перевіряється в
+[`src/guards.ts`](src/guards.ts). Допоміжні модулі [`src/form-fields.ts`](src/form-fields.ts)
+і [`src/form-values.ts`](src/form-values.ts) відокремлюють визначення полів форми
+від читання та нормалізації їхніх значень.
+
 ## Структура даних
 
 Модель події описана у [`docs/dictionary.md`](docs/dictionary.md):
@@ -149,8 +155,11 @@
 │   ├── feedback.js
 │   ├── filters.js
 │   ├── form-data.js
+│   ├── form-fields.js
 │   ├── form-validation.js
+│   ├── form-values.js
 │   ├── format.js
+│   ├── guards.js
 │   ├── highlight.js
 │   ├── main.js
 │   ├── messages.js
@@ -165,11 +174,31 @@
 │   │   ├── event.ts
 │   │   ├── filter-state.ts
 │   │   └── validation.ts
+│   ├── actions.ts
+│   ├── admin-edit-page.ts
+│   ├── admin-page.ts
+│   ├── admin-table.ts
+│   ├── card.ts
+│   ├── catalog.ts
 │   ├── checks.ts
 │   ├── collection.ts
 │   ├── data.ts
 │   ├── debounce.ts
+│   ├── details-page.ts
+│   ├── details.ts
+│   ├── dom.ts
+│   ├── feedback.ts
+│   ├── filters.ts
+│   ├── form-data.ts
+│   ├── form-fields.ts
+│   ├── form-validation.ts
+│   ├── form-values.ts
 │   ├── format.ts
+│   ├── guards.ts
+│   ├── highlight.ts
+│   ├── main.ts
+│   ├── messages.ts
+│   ├── stats.ts
 │   └── validators.ts
 ├── package.json
 ├── tsconfig.json
@@ -182,6 +211,8 @@
 - `main.js`, `catalog.js`, `card.js` — рендеринг головного каталогу;
 - `collection.js`, `filters.js`, `debounce.js`, `highlight.js`, `stats.js` —
   пошук, фільтрація, сортування, стан URL і статистика;
+- `guards.js`, `form-fields.js`, `form-values.js` — перевірка допустимих значень,
+  типів елементів форми та читання нормалізованих даних;
 - `actions.js` — вибране та показ опису картки;
 - `details-page.js`, `details.js`, `feedback.js` — деталі події та відгуки;
 - `admin-page.js`, `admin-edit-page.js`, `admin-table.js` — адмінсторінки;
