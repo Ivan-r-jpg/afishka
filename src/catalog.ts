@@ -1,16 +1,28 @@
 import { createCard } from './card.js';
 import { formatCategory } from './format.js';
+import type { EventItem } from './types/event.js';
+import type { FilterState } from './types/filter-state.js';
 
-function buildEmptyMessage({ query = '', category = 'all', totalCount = 0 }) {
+export interface EmptyStateOptions {
+  query?: string;
+  category?: FilterState['category'];
+  totalCount?: number;
+  onReset?: (() => void) | null;
+}
+
+function buildEmptyMessage({
+  query = '',
+  category = 'all',
+  totalCount = 0,
+}: EmptyStateOptions): string {
   if (totalCount === 0) {
     return 'У каталозі наразі немає жодної події.';
   }
 
   const trimmedQuery = query.trim();
   const hasQuery = trimmedQuery !== '';
-  const hasCategory = category !== 'all';
 
-  if (hasQuery && hasCategory) {
+  if (hasQuery && category !== 'all') {
     return `За запитом «${trimmedQuery}» у категорії «${formatCategory(category)}» нічого не знайдено.`;
   }
 
@@ -18,14 +30,16 @@ function buildEmptyMessage({ query = '', category = 'all', totalCount = 0 }) {
     return `За запитом «${trimmedQuery}» нічого не знайдено.`;
   }
 
-  if (hasCategory) {
+  if (category !== 'all') {
     return `У категорії «${formatCategory(category)}» наразі немає подій.`;
   }
 
   return 'Наразі подій за вашим запитом не знайдено.';
 }
 
-export function createEmptyState(options = {}) {
+export function createEmptyState(
+  options: EmptyStateOptions = {},
+): HTMLDivElement {
   const { totalCount = 0, onReset = null } = options;
 
   const box = document.createElement('div');
@@ -35,7 +49,7 @@ export function createEmptyState(options = {}) {
   messageEl.textContent = buildEmptyMessage(options);
   box.append(messageEl);
 
-  if (totalCount > 0 && typeof onReset === 'function') {
+  if (totalCount > 0 && onReset !== null) {
     const resetBtn = document.createElement('button');
     resetBtn.type = 'button';
     resetBtn.className = 'button button--secondary';
@@ -47,7 +61,12 @@ export function createEmptyState(options = {}) {
   return box;
 }
 
-export function renderCatalog(items, container, template, options = {}) {
+export function renderCatalog(
+  items: readonly EventItem[],
+  container: HTMLElement,
+  template: HTMLTemplateElement,
+  options: EmptyStateOptions = {},
+): number {
   const {
     query = '',
     category = 'all',

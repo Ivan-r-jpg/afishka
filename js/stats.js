@@ -1,4 +1,5 @@
 import { formatCategory, formatDate, formatPrice } from './format.js';
+import { EVENT_TYPES } from './types/event.js';
 function createStatItem(label, value) {
     const item = document.createElement('div');
     item.className = 'stats-panel__item';
@@ -12,19 +13,13 @@ function createStatItem(label, value) {
     return item;
 }
 function formatCategoryCounts(categoryCounts) {
-    const entries = Object.entries(categoryCounts);
-    if (entries.length === 0) {
-        return '—';
-    }
-    return entries
-        .map(([category, count]) => `${formatCategory(category)}: ${count}`)
-        .join(', ');
+    return EVENT_TYPES.map((category) => `${formatCategory(category)}: ${categoryCounts[category]}`).join(', ');
 }
 export function renderStats(stats, categoryCounts, container) {
     const items = [
         createStatItem('Знайдено подій', String(stats.count)),
         createStatItem('Середня ціна', stats.average === null ? '—' : formatPrice(stats.average)),
-        createStatItem('Мін. / Макс. ціна', stats.min === null
+        createStatItem('Мін. / Макс. ціна', stats.min === null || stats.max === null
             ? '—'
             : `${formatPrice(stats.min)} / ${formatPrice(stats.max)}`),
         createStatItem('Найближча подія', stats.nearestDate === null ? '—' : formatDate(stats.nearestDate)),

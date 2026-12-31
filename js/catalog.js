@@ -1,19 +1,18 @@
 import { createCard } from './card.js';
 import { formatCategory } from './format.js';
-function buildEmptyMessage({ query = '', category = 'all', totalCount = 0 }) {
+function buildEmptyMessage({ query = '', category = 'all', totalCount = 0, }) {
     if (totalCount === 0) {
         return 'У каталозі наразі немає жодної події.';
     }
     const trimmedQuery = query.trim();
     const hasQuery = trimmedQuery !== '';
-    const hasCategory = category !== 'all';
-    if (hasQuery && hasCategory) {
+    if (hasQuery && category !== 'all') {
         return `За запитом «${trimmedQuery}» у категорії «${formatCategory(category)}» нічого не знайдено.`;
     }
     if (hasQuery) {
         return `За запитом «${trimmedQuery}» нічого не знайдено.`;
     }
-    if (hasCategory) {
+    if (category !== 'all') {
         return `У категорії «${formatCategory(category)}» наразі немає подій.`;
     }
     return 'Наразі подій за вашим запитом не знайдено.';
@@ -25,7 +24,7 @@ export function createEmptyState(options = {}) {
     const messageEl = document.createElement('p');
     messageEl.textContent = buildEmptyMessage(options);
     box.append(messageEl);
-    if (totalCount > 0 && typeof onReset === 'function') {
+    if (totalCount > 0 && onReset !== null) {
         const resetBtn = document.createElement('button');
         resetBtn.type = 'button';
         resetBtn.className = 'button button--secondary';
