@@ -1,13 +1,16 @@
+import { requireElement } from './dom.js';
 import { formatAdmission, formatDate } from './format.js';
 function createEventRow(item, template) {
-    const fragment = template.content.cloneNode(true);
-    const row = fragment.querySelector('.event-table__row');
-    row.querySelector('.event-table__title').textContent = item.title;
-    row.querySelector('.event-table__date').textContent = formatDate(item.eventDate);
-    row.querySelector('.event-table__location').textContent = item.location;
-    const priceValue = item.admission.admission === 'free' ? 0 : item.admission.price;
-    row.querySelector('.event-table__price').textContent = formatAdmission(item.admission);
-    const editLink = row.querySelector('.event-table__edit-link');
+    const fragment = document.importNode(template.content, true);
+    const row = requireElement('.event-table__row', HTMLTableRowElement, fragment);
+    requireElement('.event-table__title', HTMLTableCellElement, row).textContent =
+        item.title;
+    requireElement('.event-table__date', HTMLTableCellElement, row).textContent =
+        formatDate(item.eventDate);
+    requireElement('.event-table__location', HTMLTableCellElement, row).textContent = item.location;
+    requireElement('.event-table__price', HTMLTableCellElement, row).textContent =
+        formatAdmission(item.admission);
+    const editLink = requireElement('.event-table__edit-link', HTMLAnchorElement, row);
     const editUrl = new URL('admin-edit.html', window.location.href);
     editUrl.searchParams.set('id', String(item.eventId));
     editLink.href = editUrl.href;

@@ -48,15 +48,16 @@ if (result.status === 'not-found') {
   editSection.hidden = true;
   renderNotFound(notFoundContainer, result.id);
 } else {
+  const eventItem = result.item;
   const editForm = requireElement('#event-edit-form', HTMLFormElement);
-const errorSummary = requireElement('#error-summary', HTMLDivElement);
-const previewSection = requireElement('#preview-section', HTMLElement);
-const previewCard = requireElement('#preview-card', HTMLDivElement);
-const previewJson = requireElement('#preview-json', HTMLPreElement);
-const cardTemplate = requireElement(
-  '#event-card-template',
-  HTMLTemplateElement,
-);
+  const errorSummary = requireElement('#error-summary', HTMLDivElement);
+  const previewSection = requireElement('#preview-section', HTMLElement);
+  const previewCard = requireElement('#preview-card', HTMLDivElement);
+  const previewJson = requireElement('#preview-json', HTMLPreElement);
+  const cardTemplate = requireElement(
+    '#event-card-template',
+    HTMLTemplateElement,
+  );
   document.title = `Редагування: ${eventItem.title} – Afishka`;
   titleEl.textContent = eventItem.title;
   breadcrumbEl.textContent = `Редагування: ${eventItem.title}`;

@@ -41,6 +41,7 @@ if (result.status === 'not-found') {
     renderNotFound(notFoundContainer, result.id);
 }
 else {
+    const eventItem = result.item;
     const editForm = requireElement('#event-edit-form', HTMLFormElement);
     const errorSummary = requireElement('#error-summary', HTMLDivElement);
     const previewSection = requireElement('#preview-section', HTMLElement);

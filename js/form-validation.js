@@ -1,20 +1,36 @@
+import { getFields, isFormField, isValidatableField } from './form-fields.js';
 import { getNativeMessage } from './messages.js';
+export function createRuleMap(rules) {
+    const map = new Map();
+    for (const [key, validators] of Object.entries(rules)) {
+        if (validators !== undefined) {
+            map.set(key, validators);
+        }
+    }
+    return map;
+}
+export function getRules(ruleMap, name) {
+    return ruleMap.get(name) ?? [];
+}
 function getErrorContainer(field) {
     if (field.type === 'radio') {
-        const fieldset = field.closest('fieldset');
-        return fieldset ?? field;
+        return field.closest('fieldset') ?? field;
     }
     return field;
 }
 function getErrorElement(field) {
     const container = getErrorContainer(field);
     const describedBy = container.getAttribute('aria-describedby');
-    if (!describedBy) {
+    if (describedBy === null || describedBy.trim() === '') {
         return null;
     }
     const ids = describedBy.trim().split(/\s+/);
     for (let i = ids.length - 1; i >= 0; i -= 1) {
-        const el = document.getElementById(ids[i]);
+        const id = ids[i];
+        if (id === undefined) {
+            continue;
+        }
+        const el = document.getElementById(id);
         if (el !== null && el.classList.contains('form__error')) {
             return el;
         }
@@ -28,12 +44,14 @@ function hasShownError(field) {
 function getFieldLabel(field) {
     if (field.type === 'radio') {
         const legend = field.closest('fieldset')?.querySelector('legend');
-        return legend ? legend.textContent.replace(/:$/, '').trim() : field.name;
+        return legend !== null && legend !== undefined
+            ? (legend.textContent ?? '').replace(/:$/, '').trim()
+            : field.name;
     }
-    if (field.id) {
+    if (field.id !== '') {
         const label = document.querySelector(`label[for="${CSS.escape(field.id)}"]`);
-        if (label) {
-            return label.textContent.replace(/:$/, '').trim();
+        if (label !== null) {
+            return (label.textContent ?? '').replace(/:$/, '').trim();
         }
     }
     return field.name;
@@ -45,26 +63,13 @@ function getFormValues(form) {
     }
     return values;
 }
-function isValidatableField(element) {
-    if (!element || !element.name) {
-        return false;
-    }
-    const tag = element.tagName;
-    if (tag !== 'INPUT' && tag !== 'SELECT' && tag !== 'TEXTAREA') {
-        return false;
-    }
-    return (element.type !== 'hidden' &&
-        element.type !== 'submit' &&
-        element.type !== 'reset' &&
-        element.type !== 'button');
-}
-export function validateField(field, rules = {}, context = {}) {
+export function validateField(field, ruleMap = new Map(), context = {}) {
     field.setCustomValidity('');
     const nativeMessage = getNativeMessage(field);
     if (nativeMessage !== '') {
         return nativeMessage;
     }
-    const fieldRules = rules[field.name] ?? [];
+    const fieldRules = getRules(ruleMap, field.name);
     for (const rule of fieldRules) {
         const message = rule(field.value, context);
         if (message !== '') {
@@ -90,10 +95,29 @@ export function clearFieldError(field) {
         errorEl.textContent = '';
     }
 }
-export function clearFormErrors(form, summaryEl) {
+export function showErrorByFieldName(form, fieldName, message) {
+    const target = form.elements.namedItem(fieldName);
+    if (isFormField(target)) {
+        showFieldError(target, message);
+        target.focus();
+        return;
+    }
+    if (target instanceof RadioNodeList) {
+        const first = target.item(0);
+        if (isFormField(first)) {
+            showFieldError(first, message);
+            first.focus();
+        }
+    }
+}
+export function clearFormErrors(form, summaryEl = null) {
     const seenRadioGroups = new Set();
-    for (const element of form.elements) {
-        if (!isValidatableField(element)) {
+    for (const element of getFields(form)) {
+        if (element instanceof HTMLInputElement &&
+            (element.type === 'hidden' ||
+                element.type === 'submit' ||
+                element.type === 'reset' ||
+                element.type === 'button')) {
             continue;
         }
         if (element.type === 'radio') {
@@ -105,13 +129,13 @@ export function clearFormErrors(form, summaryEl) {
         element.setCustomValidity('');
         clearFieldError(element);
     }
-    if (summaryEl) {
+    if (summaryEl !== null) {
         summaryEl.hidden = true;
         summaryEl.replaceChildren();
     }
 }
 export function renderErrorSummary(errors, summaryEl) {
-    if (!summaryEl) {
+    if (summaryEl === null) {
         return;
     }
     if (errors.length === 0) {
@@ -136,11 +160,14 @@ export function renderErrorSummary(errors, summaryEl) {
     summaryEl.hidden = false;
     summaryEl.focus();
 }
-export function validateForm(form, rules = {}, baseContext = {}) {
-    const context = { ...baseContext, values: getFormValues(form) };
+export function validateForm(form, ruleMap = new Map(), baseContext = {}) {
+    const context = {
+        ...baseContext,
+        values: getFormValues(form),
+    };
     const errors = [];
     const seenRadioGroups = new Set();
-    for (const element of form.elements) {
+    for (const element of getFields(form)) {
         if (!isValidatableField(element)) {
             continue;
         }
@@ -150,13 +177,13 @@ export function validateForm(form, rules = {}, baseContext = {}) {
             }
             seenRadioGroups.add(element.name);
         }
-        const message = validateField(element, rules, context);
+        const message = validateField(element, ruleMap, context);
         if (message !== '') {
             showFieldError(element, message);
             const container = getErrorContainer(element);
             errors.push({
                 field: element,
-                targetId: container.id || element.id,
+                targetId: container.id !== '' ? container.id : element.id,
                 label: getFieldLabel(element),
                 message,
             });
@@ -169,10 +196,20 @@ export function validateForm(form, rules = {}, baseContext = {}) {
 }
 export function setupFormValidation(form, options) {
     const { rules = {}, getContext = () => ({}), summaryEl = null, dependencies = {}, onSuccess, onReset, } = options;
+    const ruleMap = createRuleMap(rules);
+    const dependencyMap = new Map();
+    for (const [key, deps] of Object.entries(dependencies)) {
+        if (deps !== undefined) {
+            dependencyMap.set(key, deps);
+        }
+    }
     form.noValidate = true;
     function checkSingleField(field) {
-        const context = { ...getContext(), values: getFormValues(form) };
-        const message = validateField(field, rules, context);
+        const context = {
+            ...getContext(),
+            values: getFormValues(form),
+        };
+        const message = validateField(field, ruleMap, context);
         if (message !== '') {
             showFieldError(field, message);
         }
@@ -181,10 +218,10 @@ export function setupFormValidation(form, options) {
         }
     }
     function checkDependentFields(sourceName) {
-        const dependentNames = dependencies[sourceName] ?? [];
+        const dependentNames = dependencyMap.get(sourceName) ?? [];
         for (const depName of dependentNames) {
             const depField = form.elements.namedItem(depName);
-            if (depField && hasShownError(depField)) {
+            if (isValidatableField(depField) && hasShownError(depField)) {
                 checkSingleField(depField);
             }
         }
@@ -212,7 +249,7 @@ export function setupFormValidation(form, options) {
         if (!isValidatableField(field)) {
             return;
         }
-        const isInstantControl = field.tagName === 'SELECT' ||
+        const isInstantControl = field instanceof HTMLSelectElement ||
             field.type === 'checkbox' ||
             field.type === 'radio' ||
             field.type === 'date' ||
@@ -224,15 +261,15 @@ export function setupFormValidation(form, options) {
     });
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        const errors = validateForm(form, rules, getContext());
+        const errors = validateForm(form, ruleMap, getContext());
         renderErrorSummary(errors, summaryEl);
-        if (errors.length === 0 && typeof onSuccess === 'function') {
+        if (errors.length === 0 && onSuccess !== undefined) {
             onSuccess(new FormData(form));
         }
     });
     form.addEventListener('reset', (event) => {
         clearFormErrors(form, summaryEl);
-        if (typeof onReset === 'function') {
+        if (onReset !== undefined) {
             onReset(event);
         }
     });
