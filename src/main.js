@@ -1,4 +1,4 @@
-import { createCatalogClickHandler } from './actions.js';
+import { handleCatalogClick } from './actions.js';
 import { renderCatalog } from './catalog.js';
 import {
   applyFilters,
@@ -85,9 +85,8 @@ filtersForm.addEventListener('reset', () => {
   update();
 });
 
-eventsList.addEventListener(
-  'click',
-  createCatalogClickHandler(favoritesCounter),
-);
+eventsList.addEventListener('click', (event) => {
+  handleCatalogClick(event, eventsList, favoritesCounter);
+});
 
 update();
