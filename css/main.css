@@ -509,7 +509,7 @@
     outline-offset: 2px;
   }
 
-  /* Перелік карток та картка каталогу (Flexbox) */
+  /* Перелік карток та картка каталогу */
   .events-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
@@ -517,7 +517,9 @@
     margin-block-start: var(--space-m);
   }
 
-  .events-list__empty {
+  .events-list__empty,
+  .events-list__loading,
+  .events-list__error {
     grid-column: 1 / -1;
     margin: 0;
     padding: var(--space-xl);
@@ -526,6 +528,18 @@
     border: 1px dashed var(--color-border);
     border-radius: var(--radius-card);
     color: var(--color-muted);
+  }
+
+  .events-list__error {
+    border-style: solid;
+    border-width: 2px;
+    border-color: var(--color-error);
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  .events-list__loading {
+    font-weight: 600;
   }
 
   .event-card {
@@ -545,7 +559,9 @@
   }
 
   /* Структурні псевдокласи для сітки каталогу */
-  .events-list:has(.events-list__empty) {
+  .events-list:has(.events-list__empty),
+  .events-list:has(.events-list__loading),
+  .events-list:has(.events-list__error) {
     gap: 0;
   }
 
@@ -859,6 +875,50 @@
     overflow-wrap: anywhere;
   }
 
+  /* Стан завантаження, наявність місць і схожі події на сторінці деталей */
+  .details-status {
+    font-weight: 600;
+    color: var(--color-muted);
+    margin-block: 0 var(--space-m);
+  }
+
+  .details-status:empty {
+    display: none;
+  }
+
+  .event-availability {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+    padding: var(--space-l);
+    margin-block-end: var(--space-l);
+  }
+
+  .event-availability__title {
+    margin-block-start: 0;
+  }
+
+  .event-availability__notice {
+    margin: 0;
+    color: var(--color-muted);
+    font-weight: 600;
+  }
+
+  .event-availability__meta {
+    margin-block: var(--space-s) 0;
+    font-size: 0.88rem;
+    color: var(--color-muted);
+  }
+
+  .related-events {
+    margin-block-start: var(--space-xl);
+  }
+
+  .related-events__empty {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
   /* Таблиці даних (без Flexbox на самій таблиці) */
   .table-wrap {
     overflow-x: auto;
@@ -946,7 +1006,6 @@
     color: var(--color-muted);
   }
 
-  /* Форми */
   /* Форми (сітка полів) */
   .form {
     max-inline-size: 52rem;
@@ -974,11 +1033,11 @@
   }
 
   .form__legend {
-  font-weight: 800;
-  font-size: 1.1rem;
-  padding-inline: var(--space-s);
-  color: var(--color-text);
-}
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding-inline: var(--space-s);
+    color: var(--color-text);
+  }
 
   .form__field {
     min-inline-size: 0;
@@ -1170,14 +1229,17 @@
     overflow-wrap: anywhere;
   }
 
-  .events-list__empty {
+  .events-list__empty,
+  .events-list__error {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: var(--space-m);
   }
 
-  .events-list__empty p {
+  .events-list__empty p,
+  .events-list__loading p,
+  .events-list__error p {
     margin: 0;
   }
 
