@@ -11,7 +11,6 @@
     <title>Деталі події – Afishka</title>
     <link rel="stylesheet" href="css/main.css" />
     <script type="module" src="js/details-page.js"></script>
-    <script type="module" src="js/feedback.js"></script>
   </head>
 
   <body>
@@ -75,7 +74,7 @@
             </li>
           </ol>
         </nav>
-        <div id="event-nav-block">
+        <div id="event-nav-block" hidden>
           <h2>Навігація по деталях події:</h2>
           <nav class="event-nav" aria-label="Навігація по деталях події">
             <ul class="event-nav__list">
@@ -92,8 +91,22 @@
                 >
               </li>
               <li class="event-nav__item">
+                <a
+                  href="#event-availability"
+                  title="Перейти до інформації про вільні місця"
+                  >Вільні місця</a
+                >
+              </li>
+              <li class="event-nav__item">
                 <a href="#event-table" title="Перейти до розкладу події"
                   >Розклад події</a
+                >
+              </li>
+              <li class="event-nav__item">
+                <a
+                  href="#related-events"
+                  title="Перейти до інших подій у цьому місті"
+                  >Схожі події</a
                 >
               </li>
               <li class="event-nav__item">
@@ -108,6 +121,8 @@
         </div>
       </div>
 
+      <p class="details-status" id="details-status" role="status"></p>
+
       <noscript>
         <p class="events-list__empty">
           Для перегляду деталей події увімкніть JavaScript у налаштуваннях
@@ -116,11 +131,67 @@
       </noscript>
 
       <div id="event-details-root"></div>
-      
+
+      <section
+        class="related-events"
+        id="related-events"
+        aria-labelledby="related-events-heading"
+        hidden
+      >
+        <h2 id="related-events-heading">Інші події в цьому місті</h2>
+        <div class="events-list" id="related-events-list"></div>
+      </section>
+
+      <template id="event-card-template">
+        <article class="event-card">
+          <img class="event-card__image" src="" alt="" loading="lazy" />
+          <h3 class="event-card__title">
+            <a class="event-card__link" href=""></a>
+          </h3>
+          <p class="event-card__category">
+            <strong>Категорія:</strong>
+            <span class="event-card__category-value"></span>
+          </p>
+          <div class="event-card__body">
+            <div class="event-card__actions">
+              <button
+                class="event-card__action"
+                type="button"
+                data-action="favorite"
+                aria-pressed="false"
+              >
+                У вибране
+              </button>
+              <button
+                class="event-card__action"
+                type="button"
+                data-action="toggle-description"
+                aria-expanded="false"
+                aria-controls=""
+              >
+                Показати опис
+              </button>
+            </div>
+            <p class="event-card__description" id="" hidden></p>
+          </div>
+          <p class="event-card__venue"></p>
+          <div class="event-card__footer">
+            <p class="event-card__price">
+              Ціна: <data class="event-card__price-value" value=""></data>
+            </p>
+            <p class="event-card__date">
+              Дата: <time class="event-card__date-value" datetime=""></time>
+            </p>
+            <p class="event-card__status" data-status=""></p>
+          </div>
+        </article>
+      </template>
+
       <section
         class="event-reviews"
         id="event-reviews-section"
         aria-labelledby="review-heading"
+        hidden
       >
         <h2 class="event-reviews__title" id="review-heading">
           Реєстрація та відгуки
