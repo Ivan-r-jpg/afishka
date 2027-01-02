@@ -12,8 +12,30 @@ export class NotFoundError extends ServiceError {
         this.id = id;
     }
 }
+export class HttpError extends ServiceError {
+    status;
+    constructor(status, url) {
+        super(`Сервер відповів ${status} на запит ${url}`);
+        this.name = 'HttpError';
+        this.status = status;
+    }
+}
+export class NetworkError extends ServiceError {
+    constructor(options) {
+        super('Не вдалося виконати мережевий запит', options);
+        this.name = 'NetworkError';
+    }
+}
+export class ParseError extends ServiceError {
+    constructor(options) {
+        super('Сервер повернув некоректні дані', options);
+        this.name = 'ParseError';
+    }
+}
 export function isAbortError(error) {
-    return (error instanceof DOMException &&
-        (error.name === 'AbortError' || error.name === 'TimeoutError'));
+    return error instanceof DOMException && error.name === 'AbortError';
+}
+export function isTimeoutError(error) {
+    return error instanceof DOMException && error.name === 'TimeoutError';
 }
 //# sourceMappingURL=errors.js.map

@@ -1,4 +1,4 @@
-import { ServiceError } from './errors.js';
+import { ParseError } from './errors.js';
 import { isCategory } from './guards.js';
 export function isRecord(value) {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -72,9 +72,7 @@ function parseJson(json) {
         return JSON.parse(json);
     }
     catch (error) {
-        throw new ServiceError('Некоректний формат JSON у відповіді сервісу', {
-            cause: error,
-        });
+        throw new ParseError({ cause: error });
     }
 }
 export function parseList(json, isItem) {
@@ -88,7 +86,7 @@ export function parseList(json, isItem) {
 export function parseOne(json, isItem) {
     const data = parseJson(json);
     if (!isItem(data)) {
-        throw new ServiceError('Сервіс повернув некоректний формат даних');
+        throw new ParseError();
     }
     return data;
 }

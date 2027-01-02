@@ -1,4 +1,4 @@
-import { ServiceError } from './errors.js';
+import { ParseError } from './errors.js';
 import { isCategory } from './guards.js';
 import type { AvailabilityInfo } from './types/availability.js';
 import type { Admission, EventItem, ScheduleItem } from './types/event.js';
@@ -100,10 +100,8 @@ export function isAvailabilityInfo(value: unknown): value is AvailabilityInfo {
 function parseJson(json: string): unknown {
   try {
     return JSON.parse(json);
-  } catch (error) {
-    throw new ServiceError('Некоректний формат JSON у відповіді сервісу', {
-      cause: error,
-    });
+  } catch (error: unknown) {
+    throw new ParseError({ cause: error });
   }
 }
 
@@ -126,7 +124,7 @@ export function parseOne<T>(
 ): T {
   const data = parseJson(json);
   if (!isItem(data)) {
-    throw new ServiceError('Сервіс повернув некоректний формат даних');
+    throw new ParseError();
   }
 
   return data;
