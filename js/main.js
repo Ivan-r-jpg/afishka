@@ -1,13 +1,14 @@
 import { handleCatalogClick } from './actions.js';
 import { loadCatalog, showItems } from './catalog.js';
-import { API_BASE_URL } from './config.js';
+import { readDataSource } from './config.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import { applyStateToForm, readFilterState, readStateFromUrl, syncStateToUrl, } from './filters.js';
-import { createHttpService } from './http-service.js';
+import { createService } from './create-service.js';
 import { createLatestRequest } from './latest-request.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
-const service = createHttpService(API_BASE_URL);
+const currentUrl = new URL(window.location.href);
+const service = createService(readDataSource(currentUrl), currentUrl.search);
 const nextSignal = createLatestRequest();
 const filtersForm = requireElement('#filters-form', HTMLFormElement);
 const view = {
