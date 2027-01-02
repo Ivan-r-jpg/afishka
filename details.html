@@ -130,6 +130,31 @@
         </p>
       </noscript>
 
+      <div class="events-list__empty" id="details-empty" hidden>
+        <p class="events-list__empty-message" id="details-empty-message">
+          Позицію не знайдено.
+        </p>
+        <a class="button button--primary" href="index.html">
+          Повернутися до каталогу
+        </a>
+      </div>
+
+      <div class="events-list__error" id="details-error" role="alert" hidden>
+        <p class="events-list__error-message" id="details-error-message"></p>
+        <div class="details-error__actions">
+          <button
+            class="button button--primary"
+            type="button"
+            id="details-retry-btn"
+            hidden
+          >
+            Спробувати ще раз
+          </button>
+          <a class="button button--secondary" href="index.html">
+            Повернутися до каталогу
+          </a>
+        </div>
+      </div>
       <div id="event-details-root"></div>
 
       <section
