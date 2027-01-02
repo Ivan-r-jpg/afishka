@@ -1,6 +1,7 @@
 import { handleCatalogClick } from './actions.js';
 import { loadCatalog, showItems } from './catalog.js';
-import type { CatalogView } from './catalog.js';
+import type { CatalogView } from './catalog-view.js';
+import { API_BASE_URL } from './config.js';
 import { debounce } from './debounce.js';
 import { requireElement } from './dom.js';
 import {
@@ -9,13 +10,14 @@ import {
   readStateFromUrl,
   syncStateToUrl,
 } from './filters.js';
+import { createHttpService } from './http-service.js';
 import { createLatestRequest } from './latest-request.js';
-import { createMockService, readMockOptions } from './mock-service.js';
 import type { EventItem } from './types/event.js';
 import { DEFAULT_STATE } from './types/filter-state.js';
 import type { FilterState } from './types/filter-state.js';
 
-const service = createMockService(readMockOptions(window.location.search));
+const service = createHttpService(API_BASE_URL);
+const nextSignal = createLatestRequest();
 
 const filtersForm = requireElement('#filters-form', HTMLFormElement);
 const view: CatalogView = {
@@ -24,28 +26,23 @@ const view: CatalogView = {
   resultsCount: requireElement('#results-count', HTMLParagraphElement),
   statsPanel: requireElement('#stats-panel', HTMLDListElement),
   favoritesCounter: requireElement('.favorites-counter', HTMLParagraphElement),
+  emptyBox: requireElement('#catalog-empty', HTMLDivElement),
+  emptyMessage: requireElement('#catalog-empty-message', HTMLParagraphElement),
+  resetButton: requireElement('#catalog-reset-btn', HTMLButtonElement),
+  errorBox: requireElement('#catalog-error', HTMLDivElement),
+  errorMessage: requireElement('#catalog-error-message', HTMLParagraphElement),
+  retryButton: requireElement('#catalog-retry-btn', HTMLButtonElement),
 };
 
-const nextSignal = createLatestRequest();
 let state: FilterState = readStateFromUrl();
 let loadedItems: readonly EventItem[] | null = null;
 
 applyStateToForm(filtersForm, state);
 
-function resetFilters(): void {
-  filtersForm.reset();
-}
-
 async function refreshCatalog(): Promise<void> {
   syncStateToUrl(state);
   loadedItems = null;
-  const items = await loadCatalog(
-    service,
-    view,
-    state,
-    nextSignal(),
-    resetFilters,
-  );
+  const items = await loadCatalog(service, view, state, nextSignal());
   if (items !== null) {
     loadedItems = items;
   }
@@ -74,7 +71,7 @@ filtersForm.addEventListener('change', (event) => {
     state = readFilterState(new FormData(filtersForm));
     syncStateToUrl(state);
     if (loadedItems !== null) {
-      showItems(view, state, loadedItems, resetFilters);
+      showItems(view, state, loadedItems);
     } else {
       void refreshCatalog();
     }
@@ -89,6 +86,14 @@ filtersForm.addEventListener('submit', (event) => {
 
 filtersForm.addEventListener('reset', () => {
   state = { ...DEFAULT_STATE };
+  void refreshCatalog();
+});
+
+view.resetButton.addEventListener('click', () => {
+  filtersForm.reset();
+});
+
+view.retryButton.addEventListener('click', () => {
   void refreshCatalog();
 });
 

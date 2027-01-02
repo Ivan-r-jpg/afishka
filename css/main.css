@@ -1331,6 +1331,74 @@
     overflow-x: auto;
     font-size: 0.9rem;
   }
+
+  .events-list[hidden],
+.events-list__empty[hidden],
+.events-list__error[hidden] {
+  display: none;
+}
+
+.events-list__empty-message,
+.events-list__error-message {
+  margin: 0;
+}
+
+.event-card--skeleton {
+  pointer-events: none;
+  user-select: none;
+}
+
+.skeleton-block {
+  border-radius: 0.5rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  animation: skeleton-pulse 1.4s ease-in-out infinite;
+}
+
+.skeleton-block--image {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+.skeleton-block--title {
+  width: 82%;
+  height: 1.5rem;
+}
+
+.skeleton-block--meta {
+  width: 55%;
+  height: 1rem;
+}
+
+.skeleton-block--actions {
+  width: 70%;
+  height: 2.25rem;
+}
+
+.skeleton-block--text {
+  width: 90%;
+  height: 1rem;
+}
+
+.skeleton-block--footer {
+  width: 65%;
+  height: 1.25rem;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton-block {
+    animation: none;
+  }
+}
 }
 
 /* Шар utilities - допоміжні класи */

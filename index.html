@@ -177,12 +177,36 @@
           id="stats-panel"
           aria-label="Статистика відібраних подій"
         ></dl>
+        <div class="events-list__empty" id="catalog-empty" hidden>
+          <p class="events-list__empty-message" id="catalog-empty-message"></p>
+          <button
+            class="button button--secondary"
+            type="button"
+            id="catalog-reset-btn"
+            hidden
+          >
+            Скинути фільтри
+          </button>
+        </div>
+
+        <div class="events-list__error" id="catalog-error" role="alert" hidden>
+          <p class="events-list__error-message" id="catalog-error-message"></p>
+          <button
+            class="button button--primary"
+            type="button"
+            id="catalog-retry-btn"
+            hidden
+          >
+            Спробувати ще раз
+          </button>
+        </div>
         <noscript>
           <p class="events-list__empty">
             Для відображення каталогу подій увімкніть JavaScript у налаштуваннях
             браузера.
           </p>
         </noscript>
+
         <div class="events-list"></div>
 
         <template id="event-card-template">
